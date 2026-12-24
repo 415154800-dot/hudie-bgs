@@ -73,14 +73,14 @@ h1 .metal{background:linear-gradient(110deg,#fff 8%,#e8d9a6 40%,#a88b3e 66%,#f4e
 .btn-secondary:hover{border-color:var(--line);color:var(--gold2)}
 .hero-meta{display:flex;gap:24px;margin-top:44px;color:#77777f;font-size:10px}
 .hero-meta span{display:flex;align-items:center;gap:7px}
-.hero-art{min-height:410px;display:grid;place-items:center;position:relative;isolation:isolate}
-.orbit{position:absolute;width:min(390px,90%);aspect-ratio:1;border-radius:50%;border:1px solid rgba(212,175,55,.12);box-shadow:0 0 70px rgba(212,175,55,.035),inset 0 0 70px rgba(212,175,55,.025);animation:breathe 7s ease-in-out infinite}
+.hero-art{min-height:430px;display:grid;place-items:center;position:relative;isolation:isolate;padding:0}
+.orbit{position:absolute;width:min(450px,96%);aspect-ratio:1;border-radius:50%;border:1px solid rgba(212,175,55,.12);box-shadow:0 0 70px rgba(212,175,55,.035),inset 0 0 70px rgba(212,175,55,.025);animation:breathe 7s ease-in-out infinite}
 .orbit:before,.orbit:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(212,175,55,.09);inset:25px}
 .orbit:after{inset:55px;border-style:dashed;opacity:.6}
-.art-glow{position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(212,175,55,.12);filter:blur(70px);animation:breathe 6s ease-in-out infinite}
-.shovel-art{position:relative;width:min(290px,72%);aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 18px 38px rgba(0,0,0,.6))}
+.art-glow{position:absolute;width:290px;height:290px;border-radius:50%;background:rgba(212,175,55,.12);filter:blur(70px);animation:breathe 6s ease-in-out infinite}
+.shovel-art{position:relative;width:min(390px,96%);aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 18px 38px rgba(0,0,0,.6))}
 .shovel-art svg{width:100%;height:100%;overflow:visible}
-.hero-logo-frame{width:78%;height:78%;aspect-ratio:1;display:block;position:relative;border-radius:50%;overflow:hidden;background:#050507;border:1px solid rgba(212,175,55,.32);box-shadow:0 0 36px rgba(212,175,55,.12),0 0 90px rgba(212,175,55,.08)}
+.hero-logo-frame{width:90%;height:90%;aspect-ratio:1;display:block;position:relative;border-radius:50%;overflow:hidden;background:#050507;border:1px solid rgba(212,175,55,.32);box-shadow:0 0 36px rgba(212,175,55,.12),0 0 90px rgba(212,175,55,.08)}
 .hero-logo-img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%;background:#050507}
 .art-caption{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#77777f;font-size:9px;letter-spacing:.2em}
 @keyframes breathe{0%,100%{transform:scale(.98);opacity:.72}50%{transform:scale(1.035);opacity:1}}
@@ -169,8 +169,8 @@ footer{border-top:1px solid var(--line-soft);padding:28px 0 35px;color:#73737b;f
  .nav-links.open{display:flex}.nav-right .status{display:none}.copy-btn{font-size:9px;padding:7px 9px}.menu-btn{display:block}
  .hero{padding:116px 0 48px;min-height:0}.hero-grid{grid-template-columns:1fr;gap:0}
  h1{font-size:clamp(48px,14vw,70px);margin:22px 0 16px}
- .hero-sub{font-size:13px;max-width:440px}.hero-art{min-height:300px;margin-top:12px}
- .orbit{width:260px}.shovel-art{width:205px}.art-caption{bottom:2px}
+ .hero-sub{font-size:13px;max-width:440px}.hero-art{min-height:320px;margin-top:4px;padding:0}
+ .orbit{width:300px}.shovel-art{width:275px;max-width:94%}.hero-logo-frame{width:90%;height:90%}.art-glow{width:230px;height:230px}.art-caption{bottom:0}
  .hero-meta{margin-top:30px;gap:15px;flex-wrap:wrap}.hero-foot{font-size:8px}
  .section{padding:65px 0}.section-head{display:block;margin-bottom:20px}.section-head p{margin-top:12px}
  .bento{gap:10px}.card{padding:17px;border-radius:16px}
@@ -195,24 +195,27 @@ footer{border-top:1px solid var(--line-soft);padding:28px 0 35px;color:#73737b;f
 /* Image showcase slots */
 .visual-showcase{margin-top:22px}
 .showcase-image{display:block;width:100%;height:100%;min-height:190px;object-fit:cover;border-radius:14px;border:1px solid rgba(212,175,55,.22);background:#11100c}
-.hero-banner-card{padding:10px;grid-column:span 12;width:100%}
-.hero-banner-media{width:100%;aspect-ratio:16 / 9;height:auto;max-height:none;overflow:hidden;border-radius:14px;background:#050507}
-.hero-banner-img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;min-height:0}
+
+
+
 .image-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 7px 3px;color:#a4a19a;font-size:10px}
 .image-caption span:last-child{font:9px var(--mono);color:#8c7840;letter-spacing:.08em}
 .poster-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px}
 .poster-card{padding:9px;min-width:0}
-.poster-img{height:clamp(150px,20vw,235px)}
+.poster-img{display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:4 / 3}
+.poster-card{display:flex;flex-direction:column}
+.poster-card .poster-img{width:100%;height:auto;aspect-ratio:4 / 3;object-fit:contain;background:#050507;border-radius:12px}
+.poster-card .poster-caption{flex:0 0 auto}
 .poster-caption{padding:12px 5px 4px}
 .poster-caption strong{display:block;color:#e5e1d4;font-size:11px;font-weight:600}
 .poster-caption span{display:block;color:#77777f;font-size:9px;margin-top:3px}
 .telegram-icon{display:inline-block;width:18px;height:18px;flex:0 0 18px;vertical-align:middle;color:currentColor;margin-right:5px}
 @media(max-width:650px){
- .hero-banner-card{padding:8px}
- .hero-banner-media{width:100%;aspect-ratio:16 / 9;height:auto;max-height:none}
- .hero-banner-img{width:100%;height:100%;object-fit:contain}
+
+
+
  .poster-gallery{grid-template-columns:1fr;gap:10px}
- .poster-img{height:190px}
+ .poster-card .poster-img{width:100%;height:auto;aspect-ratio:4 / 3;object-fit:contain}
  .image-caption{font-size:9px}
 }
 
@@ -238,9 +241,8 @@ footer{border-top:1px solid var(--line-soft);padding:28px 0 35px;color:#73737b;f
 .flywheel-arrow:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.35),transparent)}
 .flywheel-arrow span{position:relative;background:#050507;padding:0 3px}
 @keyframes flywheelPulse{0%,100%{opacity:.55;transform:translateX(-2px)}50%{opacity:1;transform:translateX(3px)}}
-.dual-icon{position:relative;display:flex;gap:4px}
-.dual-icon i{display:block;width:13px;height:25px;border:1px solid rgba(243,229,171,.75);border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,rgba(243,229,171,.35),rgba(212,175,55,.04));transform:rotate(-18deg)}
-.dual-icon i+i{transform:rotate(18deg);border-color:rgba(212,175,55,.8)}
+.dual-icon{display:grid;place-items:center}
+.dual-icon svg{display:block;width:31px;height:31px;overflow:visible;filter:drop-shadow(0 0 7px rgba(212,175,55,.12))}
 .split-meter{display:flex;height:5px;gap:3px;margin-top:17px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.07)}
 .split-meter span{width:90%;background:linear-gradient(90deg,#8e7438,#e6d18a);border-radius:99px}
 .split-meter i{flex:1;background:#6f5a2c;border-radius:99px}
@@ -254,6 +256,313 @@ footer{border-top:1px solid var(--line-soft);padding:28px 0 35px;color:#73737b;f
  .flywheel-arrow{height:25px;transform:rotate(90deg);font-size:22px}
  .flywheel-arrow:before{left:calc(50% - 18px);right:calc(50% - 18px)}
  .flywheel-tagline{font-size:10px;letter-spacing:.06em}
+}
+
+
+/* Mobile Hero alignment override — keep all first-screen copy centered */
+@media (max-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    justify-items: center !important;
+    gap: 0 !important;
+  }
+  .hero-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    align-items: center !important;
+    margin: 0 auto !important;
+  }
+  .hero-kicker,
+  .hero-copy h1,
+  .hero-sub {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .hero-kicker {
+    align-self: center !important;
+    justify-content: center !important;
+  }
+  .hero-copy h1 {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: clamp(42px, 10.5vw, 66px) !important;
+    line-height: 1.08 !important;
+    text-wrap: balance;
+  }
+  .hero-sub {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .hero-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .hero-meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .hero-meta span {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+
+
+/* =========================================================
+   BGS GLOBAL VISUAL REFINEMENT — premium dark product finish
+   Existing content, routes, assets and interactions preserved.
+   ========================================================= */
+:root{
+  --bg:#070709;
+  --panel:rgba(18,18,22,.72);
+  --panel2:rgba(22,22,26,.78);
+  --line:rgba(212,175,55,.16);
+  --line-soft:rgba(255,255,255,.075);
+  --gold:#D4AF37;
+  --gold2:#F3E5AB;
+}
+body{
+  background:
+    radial-gradient(ellipse 900px 560px at 50% -150px,rgba(212,175,55,.105),transparent 68%),
+    radial-gradient(ellipse 760px 620px at 100% 43%,rgba(114,89,38,.055),transparent 70%),
+    radial-gradient(ellipse 700px 560px at 0% 78%,rgba(74,62,39,.045),transparent 72%),
+    #070709;
+}
+body:before{
+  opacity:.62;
+  background:
+    radial-gradient(ellipse 780px 480px at 50% 0%,rgba(212,175,55,.07),transparent 72%),
+    radial-gradient(ellipse 620px 500px at 10% 48%,rgba(93,76,39,.055),transparent 72%),
+    linear-gradient(rgba(235,225,190,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(235,225,190,.018) 1px,transparent 1px);
+  background-size:auto,auto,64px 64px,64px 64px;
+}
+body:after{
+  background:
+    radial-gradient(ellipse at 50% 0%,transparent 12%,rgba(0,0,0,.08) 72%),
+    linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.18));
+}
+.nav{
+  background:rgba(7,7,9,.68);
+  border-bottom:1px solid rgba(212,175,55,.12);
+  backdrop-filter:blur(24px) saturate(135%);
+  -webkit-backdrop-filter:blur(24px) saturate(135%);
+  box-shadow:0 8px 34px rgba(0,0,0,.14);
+}
+.section,.flywheel-section{
+  position:relative;
+  isolation:isolate;
+}
+.section:before,.flywheel-section:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  width:min(900px,100%);
+  height:240px;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,rgba(212,175,55,.035),transparent 70%);
+}
+.card{
+  background:rgba(18,18,22,.72) !important;
+  backdrop-filter:blur(12px) saturate(125%);
+  -webkit-backdrop-filter:blur(12px) saturate(125%);
+  border:1px solid rgba(212,175,55,.16);
+  box-shadow:0 14px 40px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.018);
+  transition:transform .32s cubic-bezier(.2,.75,.25,1),border-color .32s ease,box-shadow .32s ease,background .32s ease;
+}
+.card:hover{
+  background:rgba(21,20,22,.82) !important;
+  border-color:rgba(212,175,55,.32);
+  transform:translateY(-4px);
+  box-shadow:0 20px 48px rgba(0,0,0,.24),0 0 28px rgba(212,175,55,.045),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.hero{
+  position:relative;
+  overflow:hidden;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:720px;
+  height:560px;
+  top:20px;
+  right:4%;
+  pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(212,175,55,.075),transparent 68%);
+  filter:blur(18px);
+}
+.hero-grid{gap:22px}
+.hero-copy{position:relative;z-index:1}
+h1{
+  letter-spacing:-.065em;
+  line-height:1.02;
+}
+h1 .metal{
+  background:linear-gradient(180deg,#FBF3D5 0%,#D4AF37 55%,#9A7B1C 100%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  text-shadow:0 1px 0 rgba(255,245,210,.07);
+  filter:drop-shadow(0 7px 22px rgba(212,175,55,.09));
+}
+.hero-kicker,.eyebrow,.flywheel-kicker,.node-num,.hero-foot,.art-caption{
+  font-family:var(--mono);
+  font-weight:400;
+  letter-spacing:.18em;
+}
+.hero-kicker{
+  color:#9b947e;
+  border-color:rgba(212,175,55,.14);
+  background:rgba(18,18,22,.52);
+}
+.hero-sub{color:#aaa9ad}
+.hero-actions{gap:13px}
+.btn{
+  border-radius:13px;
+  padding:14px 20px;
+  letter-spacing:.025em;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,filter .25s ease;
+}
+.btn-primary{
+  box-shadow:0 8px 28px rgba(212,175,55,.13),inset 0 1px 0 rgba(255,255,255,.42);
+}
+.btn-primary:hover{
+  box-shadow:0 12px 34px rgba(212,175,55,.2),inset 0 1px 0 rgba(255,255,255,.5);
+  filter:brightness(1.04);
+}
+.btn-secondary{
+  background:rgba(255,255,255,.035);
+  border-color:rgba(255,255,255,.1);
+}
+.hero-art{min-height:440px}
+.orbit{
+  border-color:rgba(212,175,55,.15);
+  box-shadow:0 0 90px rgba(212,175,55,.055),inset 0 0 85px rgba(212,175,55,.035);
+  animation:orbitBreathe 9s ease-in-out infinite;
+}
+.orbit:before{border-color:rgba(212,175,55,.11)}
+.orbit:after{border-color:rgba(212,175,55,.08)}
+.art-glow{
+  background:rgba(212,175,55,.14);
+  filter:blur(82px);
+  animation:glowPulse 8s ease-in-out infinite;
+}
+.shovel-art{
+  animation:logoFloat 8s ease-in-out infinite;
+  filter:drop-shadow(0 22px 42px rgba(0,0,0,.52));
+}
+.hero-logo-frame{
+  border-color:rgba(212,175,55,.38);
+  box-shadow:0 0 42px rgba(212,175,55,.14),0 0 100px rgba(212,175,55,.075),inset 0 0 0 1px rgba(255,255,255,.025);
+}
+@keyframes orbitBreathe{0%,100%{transform:scale(.985);opacity:.72}50%{transform:scale(1.025);opacity:1}}
+@keyframes glowPulse{0%,100%{opacity:.68;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes logoFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.eyebrow{
+  color:#93896d;
+  font-size:9px;
+  letter-spacing:.2em;
+}
+.card-label,.metric-sub,.data-source,.chart-note,.node-card p,.calc-intro,.calc-caveat,.result-foot{
+  letter-spacing:.015em;
+}
+.card-label .tag,.pending,.flywheel-foot,.split-labels,.range-output,.range-bounds,.result-price{
+  font-family:var(--mono);
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.big-value,.num,.mech-detail,.pending-value,.result-usd,.result-token,.node-num{
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.flywheel-arrow{
+  color:#e0c46c;
+  text-shadow:0 0 16px rgba(212,175,55,.55);
+}
+.flywheel-arrow:before{
+  background:linear-gradient(90deg,transparent,rgba(212,175,55,.58),rgba(243,229,171,.28),rgba(212,175,55,.58),transparent);
+  background-size:200% 100%;
+  animation:flowLine 3.2s linear infinite;
+}
+.flywheel-arrow span{
+  animation:flywheelPulse 2.8s ease-in-out infinite,arrowGlow 3.2s ease-in-out infinite;
+}
+@keyframes flowLine{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@keyframes arrowGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(212,175,55,.12))}50%{filter:drop-shadow(0 0 9px rgba(212,175,55,.55))}}
+/* Scroll reveal: IntersectionObserver remains the trigger; this is the visual treatment. */
+.reveal{
+  opacity:0;
+  transform:translateY(20px);
+  filter:blur(2px);
+  transition:opacity .72s cubic-bezier(.2,.7,.2,1),transform .72s cubic-bezier(.2,.7,.2,1),filter .72s ease;
+  will-change:opacity,transform;
+}
+.reveal.visible{opacity:1;transform:translateY(0);filter:blur(0)}
+.bento>.reveal:nth-child(2),.node-grid>.reveal:nth-child(2){transition-delay:.06s}
+.bento>.reveal:nth-child(3),.node-grid>.reveal:nth-child(3){transition-delay:.12s}
+.bento>.reveal:nth-child(4),.node-grid>.reveal:nth-child(4){transition-delay:.18s}
+.bento>.reveal:nth-child(5),.node-grid>.reveal:nth-child(5){transition-delay:.24s}
+footer{
+  background:linear-gradient(180deg,transparent,rgba(15,14,13,.28));
+  padding-bottom:calc(35px + env(safe-area-inset-bottom));
+}
+.footer-links a{transition:color .2s ease}
+.footer-links a:hover{color:var(--gold2)}
+/* Mobile polish: balanced gutters, centered hero, comfortable controls. */
+@media (max-width: 768px){
+  .wrap{width:calc(100% - 36px);max-width:var(--max)}
+  .hero{padding-top:112px;padding-bottom:38px}
+  .hero-grid{grid-template-columns:1fr !important;gap:0 !important}
+  .hero-copy{
+    width:100% !important;max-width:100% !important;
+    text-align:center !important;align-items:center !important;
+    margin:0 auto !important;
+  }
+  .hero-kicker,.hero-copy h1,.hero-sub{
+    text-align:center !important;margin-left:auto !important;margin-right:auto !important;
+  }
+  .hero-kicker{justify-content:center !important}
+  .hero-copy h1{font-size:clamp(42px,10.5vw,64px) !important;line-height:1.08 !important;width:100% !important}
+  .hero-sub{width:100% !important;max-width:500px !important;font-size:13px}
+  .hero-actions{
+    width:100% !important;justify-content:center !important;
+    align-items:center !important;gap:10px;margin-top:25px;
+  }
+  .hero-actions .btn{min-height:46px;padding:13px 17px;border-radius:13px}
+  .hero-meta{
+    width:100% !important;justify-content:center !important;
+    text-align:center !important;gap:12px 18px;margin-top:28px;
+  }
+  .hero-meta span{justify-content:center !important;text-align:center !important}
+  .hero-art{min-height:300px;margin-top:0}
+  .section,.flywheel-section{padding-top:58px;padding-bottom:58px}
+  .section-head{margin-bottom:22px}
+  .section-head h2{font-size:clamp(25px,7vw,34px)}
+  .card{border-radius:17px;padding:18px}
+  .btn{font-size:11px}
+  .cta-band{padding:20px;border-radius:17px}
+  footer{padding-top:25px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion: reduce){
+  .orbit,.art-glow,.shovel-art,.flywheel-arrow:before,.flywheel-arrow span{animation:none !important}
+  .reveal{opacity:1 !important;transform:none !important;filter:none !important;transition:none !important}
 }
 
 </style>
@@ -327,7 +636,15 @@ footer{border-top:1px solid var(--line-soft);padding:28px 0 35px;color:#73737b;f
    <div class="flywheel-arrow" aria-hidden="true"><span>→</span></div>
    <article class="card flywheel-card reveal">
     <div class="flywheel-top"><span class="flywheel-index">02</span><span class="flywheel-kicker">DUAL-CORE ENGINE</span></div>
-    <div class="flywheel-icon dual-icon" aria-hidden="true"><i></i><i></i></div>
+    <div class="flywheel-icon dual-icon" aria-hidden="true">
+     <svg viewBox="0 0 48 48" width="31" height="31" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M31.8 13.2A15 15 0 0 0 9.7 20.1" stroke="#F3E5AB" stroke-width="1.75" stroke-linecap="round"/>
+      <path d="M9.8 13.8 9.4 20.5 16 19.9" stroke="#F3E5AB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M16.2 34.8A15 15 0 0 0 38.3 27.9" stroke="#D4AF37" stroke-width="1.75" stroke-linecap="round"/>
+      <path d="M38.2 34.2 38.6 27.5 32 28.1" stroke="#D4AF37" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14.1 27.9A11 11 0 0 0 33.9 20.1M33.9 20.1A11 11 0 0 0 14.1 27.9" stroke="#E6D29A" stroke-opacity=".5" stroke-width="1.2"/>
+     </svg>
+    </div>
     <h3>双核驱动 <span>90% / 10%</span></h3>
     <p><strong>90%</strong> 自动回购并分红母体「蝴蝶首富」；<strong>10%</strong> 转入黑洞永久销毁。</p>
     <div class="split-meter" aria-label="90% 回购分红，10% 黑洞销毁"><span></span><i></i></div>
@@ -373,7 +690,7 @@ footer{border-top:1px solid var(--line-soft);padding:28px 0 35px;color:#73737b;f
    </article>
    <article class="card chart-embed reveal">
     <div class="chart-embed-head"><span class="card-label">K 线图嵌入位</span><span class="tag">OPTIONAL EMBED</span></div>
-    <iframe id="chartFrame" title="母体代币 K 线图" src="about:blank" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+    <iframe id="chartFrame" title="蝴蝶首富 DexScreener K 线图" src="https://dexscreener.com/bsc/0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777?embed=1&amp;theme=dark" style="width:100%;height:360px;border:0;" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
    </article>
   </div>
  </div>
@@ -421,11 +738,11 @@ footer{border-top:1px solid var(--line-soft);padding:28px 0 35px;color:#73737b;f
     <div class="poster-caption"><strong>创世节点权益</strong><span>GENESIS BENEFITS / 01</span></div>
    </article>
    <article class="card poster-card reveal">
-    <img class="showcase-image poster-img" src="poster-2.jpg" alt="蝴蝶金铲生态协同海报二" onerror="imageFallback(this,'ECOSYSTEM · SYNERGY')">
+    <img class="showcase-image poster-img" src="poster-3.jpg" alt="蝴蝶金铲生态协同海报二" onerror="imageFallback(this,'ECOSYSTEM · SYNERGY')">
     <div class="poster-caption"><strong>生态战略协同</strong><span>ECOSYSTEM SYNERGY / 02</span></div>
    </article>
    <article class="card poster-card reveal">
-    <img class="showcase-image poster-img" src="poster-3.jpg" alt="蝴蝶金铲创世招募海报三" onerror="imageFallback(this,'BUTTERFLY GOLDEN SHOVEL')">
+    <img class="showcase-image poster-img" src="poster-2.jpg" alt="蝴蝶金铲创世招募海报三" onerror="imageFallback(this,'BUTTERFLY GOLDEN SHOVEL')">
     <div class="poster-caption"><strong>创世招募计划</strong><span>GENESIS CAMPAIGN / 03</span></div>
    </article>
   </div>
@@ -484,7 +801,7 @@ footer{border-top:1px solid var(--line-soft);padding:28px 0 35px;color:#73737b;f
   </div>
   <div class="cta-band reveal">
    <div><h3>成为蝴蝶金铲创世节点</h3><p>私信管理员登记 · 了解早期生态参与方式</p></div>
-   <a class="btn btn-primary" id="adminLink" href="#" target="_blank" rel="noopener"><svg class="telegram-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>私信管理员登记 · 抢占早期席位 ↗</a>
+   <a class="btn btn-primary" id="adminLink" href="https://t.me/BGS_BSC" target="_blank" rel="noopener"><svg class="telegram-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>私信管理员登记 · 抢占早期席位 ↗</a>
   </div>
  </div>
 </section>
@@ -500,7 +817,7 @@ footer{border-top:1px solid var(--line-soft);padding:28px 0 35px;color:#73737b;f
     </span>
     <span class="brand-name">BUTTERFLY <span>$BGS</span></span>
    </a>
-   <div class="footer-links"><a id="telegramLink" href="#" target="_blank" rel="noopener"><svg class="telegram-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram ↗</a><a href="#top">Back to top ↑</a></div>
+   <div class="footer-links"><a id="telegramLink" href="https://t.me/HudieJinchan" target="_blank" rel="noopener"><svg class="telegram-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram ↗</a><a href="#top">Back to top ↑</a></div>
    <span class="mono">© 2026 BGS ECOSYSTEM</span>
   </div>
  </div>
@@ -519,10 +836,9 @@ const CONFIG = {
   BGS_TOKEN_CA: "",
   CHAIN_ID: "56",
   REFRESH_INTERVAL_MS: 30000,
-  // 可填入 DexScreener / Ave.ai 的官方嵌入 URL；留空则保留 K 线图占位容器
-  CHART_EMBED_URL: "",
-  TELEGRAM_URL: "https://t.me/",
-  ADMIN_TG_URL: "https://t.me/你的电报账号"
+  CHART_EMBED_URL: "https://dexscreener.com/bsc/0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777?embed=1&theme=dark",
+  TG_GROUP_URL: "https://t.me/HudieJinchan",
+  ADMIN_TG_URL: "https://t.me/BGS_BSC"
 };
 
 const $ = (id) => document.getElementById(id);
@@ -603,7 +919,7 @@ async function fetchMotherData() {
     const response=await fetch(`https://api.dexscreener.com/latest/dex/tokens/${encodeURIComponent(address)}`,{cache:"no-store"});
     if(!response.ok) throw new Error(`DexScreener HTTP ${response.status}`);
     const payload=await response.json();
-    const pairs=(payload.pairs||[]).filter(p=>p.chainId==="56");
+    const pairs=(payload.pairs||[]).filter(p=>String(p.chainId||"").toLowerCase()==="bsc" || String(p.chainId||"")==="56");
     if(!pairs.length) throw new Error("未找到 BSC 交易对");
     // 优先选流动性最高的 BSC 交易对，避免展示极低流动性池的价格。
     pairs.sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0));
@@ -632,8 +948,8 @@ async function fetchMotherData() {
   }
 }
 function setupLinks() {
-  $("adminLink").href=CONFIG.ADMIN_TG_URL||"#";
-  $("telegramLink").href=CONFIG.TELEGRAM_URL||"#";
+  $("adminLink").href=CONFIG.ADMIN_TG_URL;
+  $("telegramLink").href=CONFIG.TG_GROUP_URL;
   if(CONFIG.CHART_EMBED_URL) {
     try {
       const u=new URL(CONFIG.CHART_EMBED_URL);
