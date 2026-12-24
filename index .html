@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050507">
+<title>蝴蝶金铲 · $BGS — BNB Chain</title>
+<meta name="description" content="蝴蝶金铲 $BGS — BNB Chain / Flap Ecosystem">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050507;--panel:rgba(255,255,255,.032);--panel2:rgba(255,255,255,.05);
+  --line:rgba(212,175,55,.15);--line-soft:rgba(255,255,255,.075);
+  --gold:#D4AF37;--gold2:#F3E5AB;--white:#F5F5F7;--muted:#8E8E93;
+  --green:#91c9a8;--mono:"DM Mono",ui-monospace,monospace;
+  --sans:Inter,"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  --radius:20px;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:var(--sans);font-size:14px;line-height:1.6;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:
+ radial-gradient(ellipse 650px 430px at 78% 10%,rgba(212,175,55,.075),transparent 70%),
+ radial-gradient(ellipse 540px 420px at 8% 52%,rgba(93,76,39,.075),transparent 72%),
+ linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+ background-size:auto,auto,54px 54px,54px 54px}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.38) 100%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.mono,.num{font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.035em}
+.muted{color:var(--muted)}
+.gold{color:var(--gold2)}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#b9a76e;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow:before{content:"";width:20px;height:1px;background:var(--gold);opacity:.8}
+.section{padding:92px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.section-head h2{font-size:clamp(25px,3.2vw,38px);line-height:1.12;letter-spacing:-.055em;margin:12px 0 0;font-weight:650}
+.section-head p{max-width:370px;color:var(--muted);font-size:12px;margin:0}
+.nav{position:fixed;z-index:50;top:0;left:0;right:0;height:72px;border-bottom:1px solid rgba(255,255,255,.065);background:rgba(5,5,7,.72);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;min-width:150px}
+.brand-logo-frame{width:31px;height:31px;flex:0 0 31px;display:block;position:relative;border-radius:50%;overflow:hidden;background:#050507;border:1px solid rgba(212,175,55,.35)}
+.brand-logo-frame>img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
+.brand-logo-frame>.brand-mark{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:50%;background:#050507}
+.brand-mark{width:31px;height:31px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--gold2);font-size:15px;background:linear-gradient(145deg,rgba(212,175,55,.13),rgba(255,255,255,.02))}
+.brand-name{font-size:13px;font-weight:800;letter-spacing:.06em}
+.brand-name span{color:var(--gold2);font-family:var(--mono);font-weight:500;margin-left:5px}
+.nav-links{display:flex;align-items:center;gap:27px;color:#a4a4aa;font-size:11px}
+.nav-links a{transition:color .2s}.nav-links a:hover{color:var(--gold2)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(212,175,55,.2);border-radius:99px;color:#c6b779;font-size:10px;white-space:nowrap;background:rgba(212,175,55,.045)}
+.status:before,.live-dot{content:"";width:6px;height:6px;border-radius:50%;background:#b69a46;box-shadow:0 0 10px rgba(212,175,55,.45)}
+.copy-btn,.icon-btn{border:1px solid var(--line-soft);background:rgba(255,255,255,.035);color:#b7b7bd;border-radius:10px;padding:8px 11px;font-size:10px;cursor:pointer;transition:.2s}
+.copy-btn:hover,.icon-btn:hover{border-color:var(--line);color:var(--gold2)}
+.menu-btn{display:none}
+.hero{padding:150px 0 76px;min-height:650px;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px}
+.hero-kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid var(--line-soft);border-radius:99px;color:#b7b7bd;font-size:9px;letter-spacing:.16em;font-weight:700;background:rgba(255,255,255,.02)}
+.hero-kicker i{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 9px var(--gold)}
+h1{font-size:clamp(48px,7.1vw,88px);line-height:.99;letter-spacing:-.075em;margin:25px 0 20px;font-weight:750}
+h1 .metal{background:linear-gradient(110deg,#fff 8%,#e8d9a6 40%,#a88b3e 66%,#f4e9c4 90%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-sub{font-size:15px;line-height:1.9;color:#a1a1a8;max-width:510px;margin:0}
+.hero-sub strong{color:#e5e1d4;font-weight:500}
+.hero-actions{display:flex;gap:11px;margin-top:31px;flex-wrap:wrap}
+.btn{border-radius:12px;padding:13px 18px;font-size:11px;font-weight:700;letter-spacing:.01em;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{color:#17140b;background:linear-gradient(115deg,#e9d48a,#c4a64c);border:1px solid rgba(255,231,161,.45);box-shadow:0 8px 30px rgba(212,175,55,.12),inset 0 1px rgba(255,255,255,.4)}
+.btn-secondary{color:#d4d4d8;background:rgba(255,255,255,.035);border:1px solid var(--line-soft)}
+.btn-secondary:hover{border-color:var(--line);color:var(--gold2)}
+.hero-meta{display:flex;gap:24px;margin-top:44px;color:#77777f;font-size:10px}
+.hero-meta span{display:flex;align-items:center;gap:7px}
+.hero-art{min-height:410px;display:grid;place-items:center;position:relative;isolation:isolate}
+.orbit{position:absolute;width:min(390px,90%);aspect-ratio:1;border-radius:50%;border:1px solid rgba(212,175,55,.12);box-shadow:0 0 70px rgba(212,175,55,.035),inset 0 0 70px rgba(212,175,55,.025);animation:breathe 7s ease-in-out infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(212,175,55,.09);inset:25px}
+.orbit:after{inset:55px;border-style:dashed;opacity:.6}
+.art-glow{position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(212,175,55,.12);filter:blur(70px);animation:breathe 6s ease-in-out infinite}
+.shovel-art{position:relative;width:min(290px,72%);aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 18px 38px rgba(0,0,0,.6))}
+.shovel-art svg{width:100%;height:100%;overflow:visible}
+.hero-logo-frame{width:78%;height:78%;aspect-ratio:1;display:block;position:relative;border-radius:50%;overflow:hidden;background:#050507;border:1px solid rgba(212,175,55,.32);box-shadow:0 0 36px rgba(212,175,55,.12),0 0 90px rgba(212,175,55,.08)}
+.hero-logo-img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%;background:#050507}
+.art-caption{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#77777f;font-size:9px;letter-spacing:.2em}
+@keyframes breathe{0%,100%{transform:scale(.98);opacity:.72}50%{transform:scale(1.035);opacity:1}}
+.hero-foot{margin-top:18px;border-top:1px solid var(--line-soft);padding-top:16px;display:flex;justify-content:space-between;color:#696970;font-size:9px;letter-spacing:.08em}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.042),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s,background .25s;backdrop-filter:blur(12px)}
+.card:hover{border-color:rgba(212,175,55,.32);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.022));transform:translateY(-2px)}
+.card-label{display:flex;align-items:center;justify-content:space-between;color:#a1a1a8;font-size:10px;letter-spacing:.04em}
+.card-label .tag{font-size:9px;color:#8f8f96;border:1px solid var(--line-soft);border-radius:99px;padding:4px 8px}
+.big-value{font-size:clamp(25px,3vw,35px);font-weight:500;letter-spacing:-.06em;margin:20px 0 5px;color:#f0eee7}
+.change{font-size:10px;color:var(--green)}.change.negative{color:#d68c8c}
+.metric-sub{font-size:10px;color:#77777f}
+.mother-main{grid-column:span 6;grid-row:span 2;min-height:275px}
+.mother-main:after{content:"";position:absolute;width:220px;height:220px;right:-80px;bottom:-100px;border-radius:50%;background:rgba(212,175,55,.08);filter:blur(45px);pointer-events:none}
+.metric{grid-column:span 3;min-height:130px}
+.chart-card{grid-column:span 6;min-height:190px}
+.chart-placeholder{height:100px;margin-top:20px;border-bottom:1px solid var(--line-soft);position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(212,175,55,.06),transparent)}
+.chart-placeholder svg{width:100%;height:100%}
+.chart-note{display:flex;justify-content:space-between;color:#77777f;font-size:9px;margin-top:10px}
+.data-source{font-size:9px;color:#77777f;margin-top:14px}
+.data-source b{color:#c9b779;font-weight:500}
+iframe{width:100%;height:360px;border:0;border-radius:14px;background:#08080a}
+.chart-embed{grid-column:span 6;padding:0;min-height:250px}
+.chart-embed-head{padding:18px 20px 0;display:flex;justify-content:space-between;align-items:center}
+.chart-embed iframe{height:270px;border-radius:0 0 20px 20px;margin-top:10px}
+.preheat{grid-column:span 3;min-height:145px}
+.pending{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(212,175,55,.2);background:rgba(212,175,55,.055);color:#d2bd77;border-radius:99px;padding:6px 9px;font-size:9px;white-space:nowrap}
+.pending:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 9px rgba(212,175,55,.7);animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35;box-shadow:0 0 2px rgba(212,175,55,.3)}}
+.pending-value{font-size:18px;color:#dedbd0;margin-top:19px;letter-spacing:-.04em}
+.mechanism{grid-column:span 6;min-height:240px}
+.mechanism-list{display:grid;gap:18px;margin-top:22px}
+.mech-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.mech-title{font-size:11px;color:#d8d6cf}.mech-detail{font-family:var(--mono);font-size:11px;color:var(--gold2)}
+.track{height:4px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:8px}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#8f7736,#e2ce88)}
+.mech-note{font-size:10px;color:#77777f;margin-top:16px}
+.calculator-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}
+.calc-controls,.calc-result{padding:27px}
+.calc-controls h3,.calc-result h3{font-size:16px;letter-spacing:-.03em;margin:0 0 7px}
+.calc-intro{font-size:11px;color:var(--muted);margin:0 0 27px}
+.range-block{margin:25px 0 30px}
+.range-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:13px}
+.range-top label{font-size:11px;color:#c9c9ce}
+.range-output{font:12px var(--mono);color:var(--gold2);white-space:nowrap}
+input[type=range]{appearance:none;width:100%;height:4px;border-radius:99px;background:linear-gradient(90deg,#c4a64c 0%,#c4a64c 35%,rgba(255,255,255,.12) 35%);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:#e7d18b;border:3px solid #292313;box-shadow:0 0 0 1px rgba(212,175,55,.65),0 0 14px rgba(212,175,55,.2)}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#e7d18b;border:3px solid #292313;box-shadow:0 0 0 1px rgba(212,175,55,.65)}
+.range-bounds{display:flex;justify-content:space-between;color:#696970;font:9px var(--mono);margin-top:9px}
+.calc-result{background:radial-gradient(ellipse at 85% 0%,rgba(212,175,55,.09),transparent 55%),rgba(255,255,255,.025);display:flex;flex-direction:column;justify-content:space-between}
+.result-label{color:#9b9ba2;font-size:10px}
+.result-usd{font:500 clamp(35px,5vw,52px)/1.1 var(--mono);letter-spacing:-.07em;color:#f1e8c8;margin:12px 0 4px;overflow-wrap:anywhere}
+.result-token{font:500 clamp(23px,3.4vw,32px)/1.2 var(--mono);letter-spacing:-.055em;color:#e9e7de;margin:10px 0 0;overflow-wrap:anywhere}
+.result-divider{height:1px;background:var(--line-soft);margin:24px 0}
+.result-foot{font-size:9px;color:#77777f;line-height:1.8;margin-top:24px}
+.result-price{font:10px var(--mono);color:#bdb18a;margin-top:9px}
+.calc-caveat{font-size:9px;color:#73737b;line-height:1.8;margin-top:17px;max-width:750px}
+.node-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.node-card{min-height:190px;display:flex;flex-direction:column}
+.node-num{font:11px var(--mono);color:#b49a4d;letter-spacing:.1em}
+.node-card h3{font-size:14px;letter-spacing:-.025em;margin:26px 0 8px}
+.node-card p{font-size:10px;color:var(--muted);line-height:1.8;margin:0}
+.node-arrow{margin-top:auto;padding-top:18px;color:#8f7b43;font-size:12px}
+.cta-band{margin-top:16px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:20px;background:linear-gradient(100deg,rgba(212,175,55,.09),rgba(255,255,255,.02));border:1px solid rgba(212,175,55,.2);border-radius:18px}
+.cta-band h3{font-size:15px;margin:0 0 4px;letter-spacing:-.03em}
+.cta-band p{margin:0;color:var(--muted);font-size:10px}
+footer{border-top:1px solid var(--line-soft);padding:28px 0 35px;color:#73737b;font-size:9px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.footer-links{display:flex;gap:20px}.footer-links a:hover{color:var(--gold2)}
+.disclaimer{max-width:650px;line-height:1.8;margin-top:12px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#17160f;border:1px solid var(--line);color:#eee2b6;border-radius:10px;padding:10px 15px;font-size:11px;z-index:100;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){
+ .nav-links{gap:14px}.nav-links a{font-size:10px}
+ .hero{padding-top:130px;min-height:570px}.hero-grid{gap:10px}
+ .hero-art{min-height:340px}.mother-main{grid-column:span 6}.metric{grid-column:span 3}
+ .chart-card,.chart-embed{grid-column:span 6}.preheat{grid-column:span 6}
+ .mechanism{grid-column:span 12}.node-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .wrap{width:min(100% - 34px,var(--max))}
+ .nav{height:64px}.brand{min-width:0}.brand img,.brand-mark{width:29px;height:29px}
+ .nav-links{display:none;position:absolute;top:63px;left:0;right:0;padding:18px 22px 22px;background:rgba(5,5,7,.97);border-bottom:1px solid var(--line-soft);flex-direction:column;align-items:flex-start;gap:18px}
+ .nav-links.open{display:flex}.nav-right .status{display:none}.copy-btn{font-size:9px;padding:7px 9px}.menu-btn{display:block}
+ .hero{padding:116px 0 48px;min-height:0}.hero-grid{grid-template-columns:1fr;gap:0}
+ h1{font-size:clamp(48px,14vw,70px);margin:22px 0 16px}
+ .hero-sub{font-size:13px;max-width:440px}.hero-art{min-height:300px;margin-top:12px}
+ .orbit{width:260px}.shovel-art{width:205px}.art-caption{bottom:2px}
+ .hero-meta{margin-top:30px;gap:15px;flex-wrap:wrap}.hero-foot{font-size:8px}
+ .section{padding:65px 0}.section-head{display:block;margin-bottom:20px}.section-head p{margin-top:12px}
+ .bento{gap:10px}.card{padding:17px;border-radius:16px}
+ .mother-main{grid-column:span 12;grid-row:auto;min-height:210px}
+ .metric{grid-column:span 6;min-height:120px}.big-value{font-size:27px;margin-top:15px}
+ .chart-card{grid-column:span 12;min-height:170px}
+ .chart-embed{grid-column:span 12}
+ .chart-embed iframe{height:260px}
+ .preheat{grid-column:span 6;min-height:130px}
+ .mechanism{grid-column:span 12}
+ .calculator-grid{grid-template-columns:1fr}.calc-controls,.calc-result{padding:22px}
+ .result-usd{font-size:42px}
+ .node-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .node-card{min-height:190px}.node-card h3{font-size:13px;margin-top:22px}
+ .cta-band{align-items:flex-start;flex-direction:column;padding:21px}
+ .cta-band .btn{width:100%}
+ .footer-inner{align-items:flex-start;flex-direction:column}.footer-links{gap:16px}
+}
+@media(max-width:370px){.copy-btn{display:none}.node-grid{grid-template-columns:1fr}.node-card{min-height:155px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Image showcase slots */
+.visual-showcase{margin-top:22px}
+.showcase-image{display:block;width:100%;height:100%;min-height:190px;object-fit:cover;border-radius:14px;border:1px solid rgba(212,175,55,.22);background:#11100c}
+.hero-banner-card{padding:10px;grid-column:span 12;width:100%}
+.hero-banner-media{width:100%;aspect-ratio:16 / 9;height:auto;max-height:none;overflow:hidden;border-radius:14px;background:#050507}
+.hero-banner-img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;min-height:0}
+.image-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 7px 3px;color:#a4a19a;font-size:10px}
+.image-caption span:last-child{font:9px var(--mono);color:#8c7840;letter-spacing:.08em}
+.poster-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px}
+.poster-card{padding:9px;min-width:0}
+.poster-img{height:clamp(150px,20vw,235px)}
+.poster-caption{padding:12px 5px 4px}
+.poster-caption strong{display:block;color:#e5e1d4;font-size:11px;font-weight:600}
+.poster-caption span{display:block;color:#77777f;font-size:9px;margin-top:3px}
+.telegram-icon{display:inline-block;width:18px;height:18px;flex:0 0 18px;vertical-align:middle;color:currentColor;margin-right:5px}
+@media(max-width:650px){
+ .hero-banner-card{padding:8px}
+ .hero-banner-media{width:100%;aspect-ratio:16 / 9;height:auto;max-height:none}
+ .hero-banner-img{width:100%;height:100%;object-fit:contain}
+ .poster-gallery{grid-template-columns:1fr;gap:10px}
+ .poster-img{height:190px}
+ .image-caption{font-size:9px}
+}
+
+
+/* BGS value flywheel */
+.flywheel-section{padding:34px 0 78px}
+.flywheel-track{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr) 38px minmax(0,1fr);align-items:stretch;gap:8px}
+.flywheel-card{min-height:286px;padding:22px 21px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018)),radial-gradient(ellipse at 85% 0%,rgba(212,175,55,.075),transparent 55%);border-color:rgba(212,175,55,.22);display:flex;flex-direction:column}
+.flywheel-card:hover{box-shadow:0 12px 38px rgba(0,0,0,.2),0 0 28px rgba(212,175,55,.045)}
+.flywheel-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.flywheel-index{font:11px var(--mono);color:#e0c878;letter-spacing:.1em}
+.flywheel-kicker{font:8px var(--mono);color:#77736a;letter-spacing:.12em;text-align:right}
+.flywheel-icon{width:48px;height:48px;margin:25px 0 16px;border-radius:15px;border:1px solid rgba(212,175,55,.24);background:linear-gradient(145deg,rgba(212,175,55,.12),rgba(255,255,255,.018));display:grid;place-items:center;box-shadow:inset 0 0 20px rgba(212,175,55,.035)}
+.coin-symbol{font-size:24px;line-height:1;color:#e2cb80}
+.flywheel-card h3{font-size:17px;letter-spacing:-.045em;margin:0 0 10px;color:#f0eee7}
+.flywheel-card h3 span{display:block;color:#c5a95c;font:10px var(--mono);letter-spacing:.04em;margin-top:5px}
+.flywheel-card p{font-size:11px;line-height:1.9;color:#9999a0;margin:0}
+.flywheel-card p strong{color:#e8d69c;font-weight:600}
+.flywheel-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:20px;color:#8c815f;font:8px var(--mono);letter-spacing:.06em}
+.flywheel-dot{width:5px;height:5px;border-radius:50%;background:#d4af37;box-shadow:0 0 10px rgba(212,175,55,.65)}
+.flywheel-arrow{display:grid;place-items:center;color:#d4af37;font-size:25px;text-shadow:0 0 14px rgba(212,175,55,.45);position:relative}
+.flywheel-arrow span{animation:flywheelPulse 2.4s ease-in-out infinite}
+.flywheel-arrow:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.35),transparent)}
+.flywheel-arrow span{position:relative;background:#050507;padding:0 3px}
+@keyframes flywheelPulse{0%,100%{opacity:.55;transform:translateX(-2px)}50%{opacity:1;transform:translateX(3px)}}
+.dual-icon{position:relative;display:flex;gap:4px}
+.dual-icon i{display:block;width:13px;height:25px;border:1px solid rgba(243,229,171,.75);border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,rgba(243,229,171,.35),rgba(212,175,55,.04));transform:rotate(-18deg)}
+.dual-icon i+i{transform:rotate(18deg);border-color:rgba(212,175,55,.8)}
+.split-meter{display:flex;height:5px;gap:3px;margin-top:17px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.07)}
+.split-meter span{width:90%;background:linear-gradient(90deg,#8e7438,#e6d18a);border-radius:99px}
+.split-meter i{flex:1;background:#6f5a2c;border-radius:99px}
+.split-labels{display:flex;justify-content:space-between;gap:8px;margin-top:7px;color:#8f835e;font-size:8px}
+.holder-icon{border-radius:50%;font:11px var(--mono);font-weight:500;color:#e8d69c;box-shadow:inset 0 0 0 5px rgba(212,175,55,.045),0 0 24px rgba(212,175,55,.07)}
+.flywheel-tagline{text-align:center;margin:23px 0 0;color:#b9a66c;font-size:11px;letter-spacing:.12em}
+@media(max-width:850px){
+ .flywheel-track{grid-template-columns:1fr;gap:10px}
+ .flywheel-card{min-height:0}
+ .flywheel-icon{margin:19px 0 13px}
+ .flywheel-arrow{height:25px;transform:rotate(90deg);font-size:22px}
+ .flywheel-arrow:before{left:calc(50% - 18px);right:calc(50% - 18px)}
+ .flywheel-tagline{font-size:10px;letter-spacing:.06em}
+}
+
+</style>
+</head>
+<body>
+<header class="nav">
+ <div class="wrap nav-inner">
+  <a class="brand" href="#top" aria-label="BGS 首页">
+   <span class="brand-logo-frame">
+    <img src="logo.png" alt="$BGS Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+    <span class="brand-mark" style="display:none">✦</span>
+   </span>
+   <span class="brand-name">BUTTERFLY <span>$BGS</span></span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#ecosystem">生态总览</a><a href="#mother">蝴蝶首富实时数据</a><a href="#mechanism">金铲机制与测算</a><a href="#genesis">创世节点</a>
+  </nav>
+  <div class="nav-right">
+   <span class="status">即将上线</span>
+   <button class="copy-btn" id="copyCA" type="button">复制合约地址 ↗</button>
+   <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开导航" type="button">☰</button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="hero-grid">
+   <div class="hero-copy reveal">
+    <div class="hero-kicker"><i></i> BNB CHAIN · FLAP ECOSYSTEM</div>
+    <h1><span class="metal">蝴蝶金铲</span><br>· $BGS</h1>
+    <p class="hero-sub">蝴蝶首富生态首枚原生赋能资产<br><strong>买卖 3% 税率 · 自动回购分红</strong></p>
+    <div class="hero-actions">
+     <a class="btn btn-primary" href="#calculator">模拟分红测算 <span>↗</span></a>
+     <a class="btn btn-secondary" href="#mother">查看母体行情 <span>↗</span></a>
+    </div>
+    <div class="hero-meta"><span><i class="live-dot"></i> BNB CHAIN</span><span>FLAP ECOSYSTEM</span><span class="mono">BGS / 01</span></div>
+   </div>
+   <div class="hero-art reveal" aria-label="蝴蝶金铲 3D Logo 展示位">
+    <div class="orbit"></div><div class="art-glow"></div>
+    <div class="shovel-art">
+     <div class="hero-logo-frame">
+      <img class="hero-logo-img" src="logo.png" alt="蝴蝶金铲 $BGS Logo">
+     </div>
+    </div>
+    <div class="art-caption">BUTTERFLY GOLDEN SHOVEL</div>
+   </div>
+  </div>
+  <div class="hero-foot"><span>AN ECOSYSTEM-POWERED ASSET</span><span class="mono">BSC · FLAP · 2026</span></div>
+ </div>
+</section>
+
+<section class="flywheel-section" aria-labelledby="flywheel-title">
+ <div class="wrap">
+  <div class="section-head reveal">
+   <div>
+    <div class="eyebrow">BGS VALUE FLYWHEEL</div>
+    <h2 id="flywheel-title">$BGS 价值飞轮 · 闭环机制图<span class="gold">.</span></h2>
+   </div>
+   <p>从交易税费到母体回购分红，再到持仓激活，形成生态价值循环。</p>
+  </div>
+  <div class="flywheel-track">
+   <article class="card flywheel-card reveal">
+    <div class="flywheel-top"><span class="flywheel-index">01</span><span class="flywheel-kicker">TRANSACTION INPUT</span></div>
+    <div class="flywheel-icon" aria-hidden="true"><span class="coin-symbol">↗</span></div>
+    <h3>交易触发 <span>3% 税率</span></h3>
+    <p>每笔买卖自动提取 <strong>3%</strong>，进入生态合约池，作为飞轮启动资金。</p>
+    <div class="flywheel-foot"><span class="flywheel-dot"></span> BUY / SELL · 3%</div>
+   </article>
+   <div class="flywheel-arrow" aria-hidden="true"><span>→</span></div>
+   <article class="card flywheel-card reveal">
+    <div class="flywheel-top"><span class="flywheel-index">02</span><span class="flywheel-kicker">DUAL-CORE ENGINE</span></div>
+    <div class="flywheel-icon dual-icon" aria-hidden="true"><i></i><i></i></div>
+    <h3>双核驱动 <span>90% / 10%</span></h3>
+    <p><strong>90%</strong> 自动回购并分红母体「蝴蝶首富」；<strong>10%</strong> 转入黑洞永久销毁。</p>
+    <div class="split-meter" aria-label="90% 回购分红，10% 黑洞销毁"><span></span><i></i></div>
+    <div class="split-labels"><span>90% 回购分红</span><span>10% 永久销毁</span></div>
+   </article>
+   <div class="flywheel-arrow" aria-hidden="true"><span>→</span></div>
+   <article class="card flywheel-card reveal">
+    <div class="flywheel-top"><span class="flywheel-index">03</span><span class="flywheel-kicker">HOLDER ACTIVATION</span></div>
+    <div class="flywheel-icon holder-icon" aria-hidden="true"><span>1M</span></div>
+    <h3>自动挖矿 <span>100 万枚门槛</span></h3>
+    <p>持仓满 <strong>100 万枚 $BGS</strong> 自动激活，无需质押，按正式合约规则链上实时到账。</p>
+    <div class="flywheel-foot"><span class="flywheel-dot"></span> HOLD TO ACTIVATE · NO STAKING</div>
+   </article>
+  </div>
+  <p class="flywheel-tagline">母体稳盘 + 子体赋能 · 同源共生飞轮</p>
+ </div>
+</section>
+
+<section class="section" id="ecosystem">
+ <div class="wrap">
+  <div class="section-head reveal">
+   <div><div class="eyebrow">01 / ECOSYSTEM OVERVIEW</div><h2>生态总览<span class="gold">.</span></h2></div>
+   <p>母体行情实时读取；金铲机制处于预热阶段。链上数据以实际部署与合约状态为准。</p>
+  </div>
+  <div class="bento" id="mother">
+   <article class="card mother-main reveal">
+    <div class="card-label"><span>蝴蝶首富 · 当前价格</span><span class="tag">MOTHER TOKEN</span></div>
+    <div class="big-value num" id="motherPrice">$—</div>
+    <div class="change" id="motherChange">等待行情数据</div>
+    <div class="metric-sub" id="motherPair">尚未连接母体合约地址</div>
+    <div class="data-source">数据来源 <b>DexScreener API</b> · 自动刷新</div>
+   </article>
+   <article class="card metric reveal"><div class="card-label"><span>市值 / FDV</span></div><div class="big-value num" id="motherMcap">—</div><div class="metric-sub">USD</div></article>
+   <article class="card metric reveal"><div class="card-label"><span>24H 成交量</span></div><div class="big-value num" id="motherVolume">—</div><div class="metric-sub">USD · 24 hours</div></article>
+   <article class="card metric reveal"><div class="card-label"><span>LP 流动性</span></div><div class="big-value num" id="motherLiquidity">—</div><div class="metric-sub">USD · Liquidity</div></article>
+   <article class="card metric reveal"><div class="card-label"><span>24H 涨跌幅</span></div><div class="big-value num" id="motherChangeLarge">—</div><div class="metric-sub">Price change</div></article>
+   <article class="card chart-card reveal">
+    <div class="card-label"><span>母体行情概览</span><span class="tag">LIVE DATA</span></div>
+    <div class="chart-placeholder">
+     <svg viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4af37" stop-opacity=".23"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></linearGradient></defs><path d="M0 76 C35 71 38 53 67 61 S108 78 133 53 S172 59 198 39 S233 52 259 43 S298 56 323 28 S358 43 385 32 S420 45 447 18 S478 29 500 12 L500 100 L0 100Z" fill="url(#chartFill)"/><path d="M0 76 C35 71 38 53 67 61 S108 78 133 53 S172 59 198 39 S233 52 259 43 S298 56 323 28 S358 43 385 32 S420 45 447 18 S478 29 500 12" fill="none" stroke="#c7a94f" stroke-width="1.5"/></svg>
+    </div>
+    <div class="chart-note"><span>价格示意曲线 · 非历史 K 线</span><span class="mono">BGS / MOTHER</span></div>
+   </article>
+   <article class="card chart-embed reveal">
+    <div class="chart-embed-head"><span class="card-label">K 线图嵌入位</span><span class="tag">OPTIONAL EMBED</span></div>
+    <iframe id="chartFrame" title="母体代币 K 线图" src="about:blank" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="mechanism">
+ <div class="wrap">
+  <div class="section-head reveal">
+   <div><div class="eyebrow">02 / TOKEN MECHANISM</div><h2>金铲机制与预热看板<span class="gold">.</span></h2></div>
+   <p>$BGS 尚未上线。所有动态链上指标在正式部署并接入数据源后激活。</p>
+  </div>
+  <div class="bento">
+   <article class="card preheat reveal"><div class="card-label"><span>累计分红</span><span class="pending">待开盘激活</span></div><div class="pending-value">Awaiting launch</div><div class="metric-sub">Cumulative rewards</div></article>
+   <article class="card preheat reveal"><div class="card-label"><span>黑洞销毁</span><span class="pending">待开盘激活</span></div><div class="pending-value">Awaiting launch</div><div class="metric-sub">Permanent burn</div></article>
+   <article class="card preheat reveal"><div class="card-label"><span>达标地址数</span><span class="pending">待开盘激活</span></div><div class="pending-value">Awaiting launch</div><div class="metric-sub">Eligible holders</div></article>
+   <article class="card preheat reveal"><div class="card-label"><span>分红池余额</span><span class="pending">待开盘激活</span></div><div class="pending-value">Awaiting launch</div><div class="metric-sub">Reward pool</div></article>
+   <article class="card mechanism reveal">
+    <div class="card-label"><span>固定分配机制</span><span class="tag">TOKENOMICS</span></div>
+    <div class="mechanism-list">
+     <div><div class="mech-row"><span class="mech-title">买入 / 卖出税率</span><span class="mech-detail">3%</span></div><div class="track"><div class="fill" style="width:3%"></div></div></div>
+     <div><div class="mech-row"><span class="mech-title">自动回购 · 蝴蝶首富分红</span><span class="mech-detail">90%</span></div><div class="track"><div class="fill" style="width:90%"></div></div></div>
+     <div><div class="mech-row"><span class="mech-title">黑洞永久销毁</span><span class="mech-detail">10%</span></div><div class="track"><div class="fill" style="width:10%"></div></div></div>
+    </div>
+    <div class="mech-note">税费分配比例以最终审计并部署的合约实现为准。</div>
+   </article>
+   <article class="card mechanism reveal">
+    <div class="card-label"><span>持仓激活规则</span><span class="tag">NO STAKING</span></div>
+    <div style="margin-top:29px;font-size:clamp(30px,4vw,43px);font-weight:600;letter-spacing:-.07em;color:#eee5c8" class="num">1,000,000 <span style="font-size:13px;color:#a99a6c">BGS</span></div>
+    <p class="muted" style="font-size:11px;margin:8px 0 0">持仓达到 100 万枚，自动激活挖矿资格</p>
+    <div style="display:flex;align-items:center;gap:8px;margin-top:24px;color:#c9b779;font-size:10px"><span class="pending">无需质押</span><span>持仓即参与 · 以正式规则为准</span></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="visual-showcase" aria-label="节点权益与宣发物料">
+ <div class="wrap">
+  <div class="section-head reveal">
+   <div><div class="eyebrow">CAMPAIGN MATERIALS</div><h2>节点权益 · 视觉画廊<span class="gold">.</span></h2></div>
+   <p>创世节点招募与生态宣发视觉展示位，可直接替换本地海报图片。</p>
+  </div>
+  <div class="poster-gallery">
+   <article class="card poster-card reveal">
+    <img class="showcase-image poster-img" src="poster-1.jpg" alt="蝴蝶金铲节点权益海报一" onerror="imageFallback(this,'GENESIS NODE · BENEFITS')">
+    <div class="poster-caption"><strong>创世节点权益</strong><span>GENESIS BENEFITS / 01</span></div>
+   </article>
+   <article class="card poster-card reveal">
+    <img class="showcase-image poster-img" src="poster-2.jpg" alt="蝴蝶金铲生态协同海报二" onerror="imageFallback(this,'ECOSYSTEM · SYNERGY')">
+    <div class="poster-caption"><strong>生态战略协同</strong><span>ECOSYSTEM SYNERGY / 02</span></div>
+   </article>
+   <article class="card poster-card reveal">
+    <img class="showcase-image poster-img" src="poster-3.jpg" alt="蝴蝶金铲创世招募海报三" onerror="imageFallback(this,'BUTTERFLY GOLDEN SHOVEL')">
+    <div class="poster-caption"><strong>创世招募计划</strong><span>GENESIS CAMPAIGN / 03</span></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="calculator">
+ <div class="wrap">
+  <div class="section-head reveal">
+   <div><div class="eyebrow">03 / REWARD SIMULATOR</div><h2>预期分红收益测算<span class="gold">.</span></h2></div>
+   <p>调整持仓与全网日交易量，实时查看模型下的理论分红估算。</p>
+  </div>
+  <div class="calculator-grid">
+   <div class="card calc-controls reveal">
+    <h3>设置测算参数</h3><p class="calc-intro">拖动滑块，调整你的预期参与规模。</p>
+    <div class="range-block">
+     <div class="range-top"><label for="holdingRange">预计持仓 $BGS 数量</label><output class="range-output" id="holdingOutput">10,000,000 BGS</output></div>
+     <input id="holdingRange" type="range" min="1000000" max="100000000" step="1000000" value="10000000">
+     <div class="range-bounds"><span>1M BGS</span><span>100M BGS</span></div>
+    </div>
+    <div class="range-block">
+     <div class="range-top"><label for="volumeRange">预计全网日交易量</label><output class="range-output" id="volumeOutput">$500,000</output></div>
+     <input id="volumeRange" type="range" min="50000" max="5000000" step="50000" value="500000">
+     <div class="range-bounds"><span>$50K</span><span>$5M</span></div>
+    </div>
+    <div class="data-source">模型参数 <b>总发行量 1,000,000,000 BGS</b> · 税率 3%</div>
+   </div>
+   <div class="card calc-result reveal">
+    <div>
+     <div class="result-label">预计每日可分红价值 · USD</div>
+     <div class="result-usd" id="dailyUsd">$135.00</div>
+     <div class="result-label">模型估算 · 每日</div>
+     <div class="result-divider"></div>
+     <div class="result-label">折合蝴蝶首富枚数</div>
+     <div class="result-token" id="dailyTokens">—</div>
+     <div class="result-price" id="motherPriceHint">母体价格：等待行情数据</div>
+    </div>
+    <div class="result-foot">该数值为理论模型输出，不代表实际收益、承诺分红或未来回报。实际结果取决于链上交易量、税费执行、回购滑点、持仓快照及分配规则。</div>
+   </div>
+  </div>
+  <p class="calc-caveat">测算基于总发行量 10 亿枚及 90% 税率分红池模型，仅供参考。公式：日交易量 × 3% × 90% ×（个人持仓 ÷ 10 亿）。该简化模型假设所有交易量均适用 3% 税率，未扣除交易、执行、流动性及其他费用；正式机制请以部署合约和官方规则为准。</p>
+ </div>
+</section>
+
+<section class="section" id="genesis">
+ <div class="wrap">
+  <div class="section-head reveal">
+   <div><div class="eyebrow">04 / GENESIS NETWORK</div><h2>创世生态节点招募<span class="gold">.</span></h2></div>
+   <p>与生态共同成长。节点权益、活动条件及发放方式以项目方最终公告为准。</p>
+  </div>
+  <div class="node-grid">
+   <article class="card node-card reveal"><span class="node-num">01 / AIRDROP</span><h3>二期空投保底</h3><p>衍生新币上线，第一梯队优先免费领取资格。</p><span class="node-arrow">↗</span></article>
+   <article class="card node-card reveal"><span class="node-num">02 / INCENTIVE</span><h3>达标现金激励</h3><p>带动新增持币，按活动规则奖励母币或 BNB。</p><span class="node-arrow">↗</span></article>
+   <article class="card node-card reveal"><span class="node-num">03 / INNER CIRCLE</span><h3>核心一手先机</h3><p>加入核心大户社群，了解项目宣发与回购动态。</p><span class="node-arrow">↗</span></article>
+   <article class="card node-card reveal"><span class="node-num">04 / WHITELIST</span><h3>稀缺白名单</h3><p>登记创世身份，后续生态活动按规则优先参与。</p><span class="node-arrow">↗</span></article>
+  </div>
+  <div class="cta-band reveal">
+   <div><h3>成为蝴蝶金铲创世节点</h3><p>私信管理员登记 · 了解早期生态参与方式</p></div>
+   <a class="btn btn-primary" id="adminLink" href="#" target="_blank" rel="noopener"><svg class="telegram-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>私信管理员登记 · 抢占早期席位 ↗</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="footer-inner">
+   <a class="brand" href="#top" aria-label="BGS 首页">
+    <span class="brand-logo-frame">
+     <img src="logo.png" alt="$BGS Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+     <span class="brand-mark" style="display:none">✦</span>
+    </span>
+    <span class="brand-name">BUTTERFLY <span>$BGS</span></span>
+   </a>
+   <div class="footer-links"><a id="telegramLink" href="#" target="_blank" rel="noopener"><svg class="telegram-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram ↗</a><a href="#top">Back to top ↑</a></div>
+   <span class="mono">© 2026 BGS ECOSYSTEM</span>
+  </div>
+ </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================
+   BGS SITE CONFIG
+   修改以下配置即可接入真实合约、图表和社媒。
+   MOTHER_TOKEN_CA：蝴蝶首富母体代币地址
+   BGS_TOKEN_CA：$BGS 合约地址；空字符串代表尚未上线
+   ========================= */
+const CONFIG = {
+  MOTHER_TOKEN_CA: "0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777",
+  BGS_TOKEN_CA: "",
+  CHAIN_ID: "56",
+  REFRESH_INTERVAL_MS: 30000,
+  // 可填入 DexScreener / Ave.ai 的官方嵌入 URL；留空则保留 K 线图占位容器
+  CHART_EMBED_URL: "",
+  TELEGRAM_URL: "https://t.me/",
+  ADMIN_TG_URL: "https://t.me/你的电报账号"
+};
+
+const $ = (id) => document.getElementById(id);
+let motherUsdPrice = null;
+let toastTimer = null;
+
+function money(value, digits=2) {
+  if (!Number.isFinite(value)) return "—";
+  return new Intl.NumberFormat("en-US", {style:"currency",currency:"USD",minimumFractionDigits:digits,maximumFractionDigits:digits}).format(value);
+}
+function compactMoney(value) {
+  if (!Number.isFinite(value)) return "—";
+  return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:2}).format(value);
+}
+function formatNumber(value, digits=2) {
+  if (!Number.isFinite(value)) return "—";
+  return new Intl.NumberFormat("en-US",{maximumFractionDigits:digits}).format(value);
+}
+function imageFallback(img, label) {
+  // 本地图片缺失时切换为内嵌 SVG 暗金纹理占位图，不显示浏览器裂图图标。
+  const safeLabel = String(label || "BGS").replace(/[&<>"]/g, "");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#09090b"/><stop offset=".55" stop-color="#17140d"/><stop offset="1" stop-color="#070708"/></linearGradient>
+      <radialGradient id="glow"><stop stop-color="#b08c36" stop-opacity=".25"/><stop offset="1" stop-color="#b08c36" stop-opacity="0"/></radialGradient>
+      <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#d4af37" stroke-opacity=".12" stroke-width="1"/></pattern>
+    </defs>
+    <rect width="1200" height="600" fill="url(#bg)"/><rect width="1200" height="600" fill="url(#grid)"/>
+    <ellipse cx="600" cy="300" rx="470" ry="250" fill="url(#glow)"/>
+    <circle cx="600" cy="270" r="170" fill="none" stroke="#d4af37" stroke-opacity=".25"/>
+    <circle cx="600" cy="270" r="142" fill="none" stroke="#d4af37" stroke-opacity=".18" stroke-dasharray="3 12"/>
+    <path d="M600 190c-58-76-147-88-166-24-18 62 76 112 158 91-66 40-65 102-15 110 20 3 23-39 23-70 0 31 3 73 23 70 50-8 51-70-15-110 82 21 176-29 158-91-19-64-108-52-166 24z" fill="#d4af37" fill-opacity=".10" stroke="#e4cb7f" stroke-opacity=".65" stroke-width="2"/>
+    <path d="M600 196v190m-24-12h48" stroke="#e4cb7f" stroke-opacity=".75" stroke-width="8" stroke-linecap="round"/>
+    <text x="600" y="500" fill="#e7d49a" fill-opacity=".88" font-family="Arial,sans-serif" font-size="24" letter-spacing="7" text-anchor="middle">${safeLabel}</text>
+    <text x="600" y="535" fill="#a18b50" fill-opacity=".8" font-family="monospace" font-size="12" letter-spacing="5" text-anchor="middle">BUTTERFLY GOLDEN SHOVEL</text>
+  </svg>`;
+  img.onerror = null;
+  img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+function setText(id, value) { const el=$(id); if(el) el.textContent=value; }
+function showToast(message) {
+  const el=$("toast"); el.textContent=message; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("show"),2300);
+}
+function updateRangeFill(input) {
+  const min=Number(input.min), max=Number(input.max), val=Number(input.value);
+  const pct=((val-min)/(max-min))*100;
+  input.style.background=`linear-gradient(90deg,#c4a64c 0%,#c4a64c ${pct}%,rgba(255,255,255,.12) ${pct}%)`;
+}
+function calculate() {
+  const holding=Number($("holdingRange").value);
+  const volume=Number($("volumeRange").value);
+  setText("holdingOutput",`${formatNumber(holding,0)} BGS`);
+  setText("volumeOutput",money(volume,0));
+  updateRangeFill($("holdingRange")); updateRangeFill($("volumeRange"));
+  // 假设全部日交易量适用 3% 税率，其中 90% 进入母体回购分红模型。
+  const dailyUsd=volume*0.03*0.90*(holding/1_000_000_000);
+  setText("dailyUsd",money(dailyUsd,2));
+  setText("dailyTokens",motherUsdPrice>0 ? `${formatNumber(dailyUsd/motherUsdPrice,4)} MOTHER` : "等待母体价格");
+  setText("motherPriceHint",motherUsdPrice>0 ? `母体参考价格：${money(motherUsdPrice,8)} / 枚` : "母体价格未接入，暂无法换算枚数");
+}
+$("holdingRange").addEventListener("input",calculate);
+$("volumeRange").addEventListener("input",calculate);
+
+function useDemoData() {
+  motherUsdPrice=null;
+  setText("motherPrice","演示数据");
+  setText("motherChange","未连接真实行情 · DEMO");
+  setText("motherPair","请在 CONFIG 中填写母体代币合约地址");
+  setText("motherMcap","—");setText("motherVolume","—");setText("motherLiquidity","—");setText("motherChangeLarge","—");
+  setText("motherPriceHint","母体价格未接入，暂无法换算枚数");
+  calculate();
+}
+async function fetchMotherData() {
+  const address=(CONFIG.MOTHER_TOKEN_CA||"").trim();
+  if(!address || !/^0x[a-fA-F0-9]{40}$/.test(address)) { useDemoData(); return; }
+  try {
+    const response=await fetch(`https://api.dexscreener.com/latest/dex/tokens/${encodeURIComponent(address)}`,{cache:"no-store"});
+    if(!response.ok) throw new Error(`DexScreener HTTP ${response.status}`);
+    const payload=await response.json();
+    const pairs=(payload.pairs||[]).filter(p=>p.chainId==="56");
+    if(!pairs.length) throw new Error("未找到 BSC 交易对");
+    // 优先选流动性最高的 BSC 交易对，避免展示极低流动性池的价格。
+    pairs.sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0));
+    const p=pairs[0], price=Number(p.priceUsd);
+    if(!Number.isFinite(price) || price<=0) throw new Error("行情价格无效");
+    motherUsdPrice=price;
+    const fdv=Number(p.fdv), mcap=Number(p.marketCap);
+    const volume=Number(p.volume?.h24), liquidity=Number(p.liquidity?.usd);
+    const change=Number(p.priceChange?.h24);
+    setText("motherPrice",money(price,price<0.01?8:6));
+    setText("motherChange",`${change>=0?"+":""}${Number.isFinite(change)?change.toFixed(2):"—"}% · 24H`);
+    $("motherChange").className=`change${change<0?" negative":""}`;
+    setText("motherPair",`${p.baseToken?.symbol||"TOKEN"} / ${p.quoteToken?.symbol||"?"} · BSC`);
+    setText("motherMcap",compactMoney(Number.isFinite(mcap)&&mcap>0?mcap:fdv));
+    setText("motherVolume",compactMoney(volume));
+    setText("motherLiquidity",compactMoney(liquidity));
+    setText("motherChangeLarge",`${change>=0?"+":""}${Number.isFinite(change)?change.toFixed(2)+"%":"—"}`);
+    $("motherChangeLarge").style.color=change<0?"#d68c8c":"#91c9a8";
+    setText("motherPriceHint",`母体参考价格：${money(motherUsdPrice,8)} / 枚`);
+    calculate();
+  } catch(error) {
+    console.warn("Mother token data unavailable:",error);
+    useDemoData();
+    setText("motherChange","行情暂不可用 · 演示状态");
+    setText("motherPair","请检查合约地址、网络及 API 可用性");
+  }
+}
+function setupLinks() {
+  $("adminLink").href=CONFIG.ADMIN_TG_URL||"#";
+  $("telegramLink").href=CONFIG.TELEGRAM_URL||"#";
+  if(CONFIG.CHART_EMBED_URL) {
+    try {
+      const u=new URL(CONFIG.CHART_EMBED_URL);
+      if(u.protocol==="https:") $("chartFrame").src=u.href;
+    } catch(e) { console.warn("Invalid chart embed URL"); }
+  }
+  const copy=$("copyCA");
+  copy.addEventListener("click",async()=>{
+    const address=CONFIG.BGS_TOKEN_CA||"";
+    if(!address){showToast("BGS 尚未上线，合约地址暂未公布");return;}
+    try {
+      await navigator.clipboard.writeText(address);
+      showToast("合约地址已复制");
+    } catch(e) { showToast("复制失败，请检查浏览器权限"); }
+  });
+}
+function setupMenu() {
+  const btn=$("menuBtn"),nav=$("navLinks");
+  btn.addEventListener("click",()=>nav.classList.toggle("open"));
+  nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+}
+function setupReveal() {
+  const items=document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)){items.forEach(x=>x.classList.add("visible"));return;}
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}});
+  },{threshold:.08});
+  items.forEach(item=>observer.observe(item));
+}
+setupLinks(); setupMenu(); setupReveal(); calculate(); fetchMotherData();
+setInterval(fetchMotherData,CONFIG.REFRESH_INTERVAL_MS);
+</script>
+</body>
+</html>
