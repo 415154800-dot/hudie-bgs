@@ -811,6 +811,78 @@ footer{
   .hero-art{margin-top:24px !important}
 }
 
+
+/* BGS luxury finish — restrained platinum/champagne details */
+.hero-stats{
+  background:rgba(255,255,255,.03) !important;
+  border:1px solid rgba(255,255,255,.06) !important;
+  border-radius:14px !important;
+  overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 10px 30px rgba(0,0,0,.12);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.hero-stat+.hero-stat:before{
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.08) 22%,rgba(255,255,255,.08) 78%,transparent) !important;
+}
+.hero-stat strong{
+  color:#F5E6C4 !important;
+  font-size:1.35rem !important;
+  font-weight:600 !important;
+  font-variant-numeric:tabular-nums lining-nums !important;
+  letter-spacing:-.025em;
+}
+.hero-stat span{color:rgba(255,255,255,.58) !important}
+
+.hero-title{font-weight:680 !important;letter-spacing:-.018em}
+.hero-title .metal{
+  background:linear-gradient(135deg,#FFFFFF 0%,#F3E5B5 55%,#C9A23F 100%) !important;
+  background-clip:text !important;
+  -webkit-background-clip:text !important;
+  color:transparent !important;
+  filter:drop-shadow(0 4px 16px rgba(201,162,63,.08));
+}
+.hero-sub{
+  font-size:.875rem !important;
+  color:rgba(255,255,255,.62) !important;
+  line-height:1.45 !important;
+}
+.hero-actions .btn-primary{
+  background:linear-gradient(135deg,#F5DFA0 0%,#C89B3C 100%) !important;
+  border:1px solid rgba(255,245,214,.48) !important;
+  box-shadow:0 4px 20px rgba(200,155,60,.25),inset 0 1px 0 rgba(255,255,255,.48) !important;
+}
+.hero-actions .btn-secondary{
+  border:1px solid rgba(255,255,255,.16) !important;
+  background:rgba(255,255,255,.04) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+}
+.art-caption,.hero-foot{display:none !important}
+
+
+/* Final repair: explicit mother-token wiring and Hero luxury finish */
+.hero-stats{
+  background:rgba(255,255,255,.03) !important;
+  border:1px solid rgba(255,255,255,.06) !important;
+  border-radius:14px !important;
+  border-top:1px solid rgba(255,255,255,.06) !important;
+  border-bottom:1px solid rgba(255,255,255,.06) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 10px 28px rgba(0,0,0,.12);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.hero-title .metal{
+  background:linear-gradient(135deg,#FFFFFF 0%,#F3E5B5 55%,#C9A23F 100%) !important;
+  background-clip:text !important;
+  -webkit-background-clip:text !important;
+  color:transparent !important;
+}
+#chartFrame{display:block;width:100%;height:480px !important;border:0;background:#08080a}
+.chart-embed{overflow:hidden;border-radius:20px}
+@media(max-width:768px){
+  #chartFrame{height:380px !important}
+}
+
 </style>
 </head>
 <body>
@@ -858,10 +930,8 @@ footer{
       <img class="hero-logo-img" src="logo.png" alt="蝴蝶金铲 $BGS Logo">
      </div>
     </div>
-    <div class="art-caption">BUTTERFLY GOLDEN SHOVEL</div>
    </div>
   </div>
-  <div class="hero-foot"><span>AN ECOSYSTEM-POWERED ASSET</span><span class="mono">BSC · FLAP · 2026</span></div>
  </div>
 </section>
 
@@ -923,7 +993,7 @@ footer{
     <div class="card-label"><span>蝴蝶首富 · 当前价格</span><span class="tag">MOTHER TOKEN</span></div>
     <div class="big-value num" id="motherPrice">$—</div>
     <div class="change" id="motherChange">等待行情数据</div>
-    <div class="metric-sub" id="motherPair">尚未连接母体合约地址</div>
+    <div class="metric-sub" id="motherPair">正在连接 BSC 母体行情…</div>
     <div class="data-source">数据来源 <b>DexScreener API</b> · 自动刷新</div>
    </article>
    <article class="card metric reveal"><div class="card-label"><span>市值 / FDV</span></div><div class="big-value num" id="motherMcap">—</div><div class="metric-sub">USD</div></article>
@@ -932,7 +1002,7 @@ footer{
    <article class="card metric reveal"><div class="card-label"><span>24H 涨跌幅</span></div><div class="big-value num" id="motherChangeLarge">—</div><div class="metric-sub">Price change</div></article>
    <article class="card chart-embed reveal">
     <div class="chart-embed-head"><span class="chart-title">蝴蝶首富 · 实时 K 线</span></div>
-    <iframe id="chartFrame" title="蝴蝶首富 · 实时 K 线" src="https://dexscreener.com/bsc/0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777?embed=1&amp;theme=dark&amp;info=0&amp;trades=0" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+    <iframe id="chartFrame" title="蝴蝶首富 · 实时 K 线" src="https://dexscreener.com/bsc/0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777?embed=1&amp;theme=dark&amp;info=0&amp;trades=0" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
    </article>
   </div>
  </div>
@@ -1148,7 +1218,7 @@ function useDemoData() {
   motherUsdPrice=null;
   setText("motherPrice","演示数据");
   setText("motherChange","未连接真实行情 · DEMO");
-  setText("motherPair","请在 CONFIG 中填写母体代币合约地址");
+  setText("motherPair","母体合约已配置 · 行情暂不可用");
   setText("motherMcap","—");setText("motherVolume","—");setText("motherLiquidity","—");setText("motherChangeLarge","—");
   setText("motherPriceHint","母体价格未接入，暂无法换算枚数");
   calculate();
@@ -1220,7 +1290,8 @@ function setupReveal() {
   },{threshold:.08});
   items.forEach(item=>observer.observe(item));
 }
-setupLinks(); setupMenu(); setupReveal(); calculate(); fetchMotherData();
+setupLinks(); setupMenu(); setupReveal(); calculate();
+fetchMotherData(); // 页面初始化后立即请求 DexScreener 母体行情
 setInterval(fetchMotherData,CONFIG.REFRESH_INTERVAL_MS);
 </script>
 </body>
