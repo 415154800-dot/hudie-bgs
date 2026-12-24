@@ -565,6 +565,129 @@ footer{
   .reveal{opacity:1 !important;transform:none !important;filter:none !important;transition:none !important}
 }
 
+
+/* BGS precision layout pass — requested final overrides */
+.hero{padding-top:118px;padding-bottom:42px;min-height:0}
+.hero-grid{grid-template-columns:minmax(0,1fr) minmax(390px,.95fr);gap:18px}
+.hero-copy{min-width:0}
+.hero-title{
+  display:flex;align-items:baseline;justify-content:flex-start;gap:12px;
+  white-space:nowrap;font-size:clamp(2.1rem,9vw,3.4rem);
+  line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:760;
+}
+.hero-title .metal{
+  background:linear-gradient(180deg,#FBF3D5 0%,#D4AF37 55%,#9A7B1C 100%);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+.hero-ticker{
+  font-size:.78em;line-height:1;color:#F3E5AB;letter-spacing:-.035em;
+  font-weight:650;align-self:baseline;
+}
+.hero-sub{font-size:14px;line-height:1.45;margin:10px 0 0;max-width:560px;color:#b4b1a8}
+.hero-actions{
+  width:100%;max-width:360px;display:grid;grid-template-columns:1fr 1fr;
+  gap:10px;margin:18px 0 0;
+}
+.hero-actions .btn{width:100%;min-width:0;padding:13px 10px;white-space:nowrap}
+.hero-art{min-height:430px;padding:0;margin:0}
+.shovel-art{width:390px;max-width:100%}
+.hero-logo-frame{width:100%;height:100%;overflow:hidden;border-radius:50%;background:#050507}
+.hero-logo-img{width:100%;height:100%;object-fit:contain;border-radius:50%;transform:none;mix-blend-mode:normal}
+.hero-foot{margin-top:6px}
+.hero-kicker,.hero-meta{display:none !important}
+
+/* Flywheel: clean standalone downward arrow chips on stacked layouts. */
+.flywheel-arrow{z-index:2}
+@media(max-width:850px){
+  .flywheel-arrow{
+    position:relative;z-index:2;width:36px;height:36px;
+    display:grid;place-items:center;margin:8px auto;
+    background:#0B0B0F;border:1px solid rgba(212,175,55,.35);
+    border-radius:11px;color:#E7D18B;font-size:20px;
+    transform:none !important;line-height:1;
+  }
+  .flywheel-arrow span{display:block;transform:none !important}
+  .flywheel-arrow:before{display:none !important;content:none !important}
+  .flywheel-arrow span:after{content:"";display:none}
+  .flywheel-arrow span{font-size:0}
+  .flywheel-arrow span:before{content:"↓";font-size:20px}
+}
+.flywheel-card .dual-icon svg{stroke-linecap:round;stroke-linejoin:round}
+
+/* K-line only: no synthetic chart preview, full-width real embed. */
+.chart-embed{grid-column:span 12;width:100%;min-height:0;padding:0;overflow:hidden;border-radius:20px}
+.chart-embed-head{padding:20px 22px 12px;display:flex;align-items:center;justify-content:flex-start}
+.chart-title{font-size:13px;font-weight:600;letter-spacing:.015em;color:#e9e4d5}
+.chart-embed iframe{
+  display:block;width:100%;height:480px;border:0;border-radius:0 0 20px 20px;
+  margin:0;background:#08080a;
+}
+.chart-card,.chart-placeholder,.chart-note{display:none !important}
+
+/* Poster cards use a true 4:3 viewport; the complete source artwork remains visible. */
+.poster-media{
+  width:100%;aspect-ratio:4 / 3;height:auto;overflow:hidden;
+  display:grid;place-items:center;background:#050507;
+  border:1px solid rgba(212,175,55,.13);border-radius:12px;
+}
+.poster-card .poster-media .poster-img{
+  display:block;width:100%;height:100%;aspect-ratio:4 / 3;
+  object-fit:contain;object-position:center;background:#050507;
+  border:0;border-radius:0;
+}
+
+/* Footer, nav and Hero all share the same intact, circular logo treatment. */
+.brand-logo-frame>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transform:none;border-radius:50%}
+.hero-logo-frame img{display:block;object-fit:contain;transform:none;mix-blend-mode:normal}
+
+/* Mobile: compact hero stack, full-width twin CTA and 260–280px logo. */
+@media(max-width:768px){
+  .hero{padding:88px 0 30px;min-height:0}
+  .hero-grid{grid-template-columns:minmax(0,1fr) !important;gap:0 !important}
+  .hero-copy{
+    display:flex !important;flex-direction:column !important;
+    width:100% !important;max-width:100% !important;
+    align-items:center !important;text-align:center !important;margin:0 auto !important;
+  }
+  .hero-title{
+    width:100%;justify-content:center;gap:9px;
+    white-space:nowrap;font-size:clamp(2.1rem,9vw,3.4rem) !important;
+    line-height:1.05 !important;letter-spacing:-.02em;margin:0 auto 0;
+  }
+  .hero-ticker{font-size:.76em}
+  .hero-sub{
+    width:100%;max-width:500px;text-align:center !important;
+    margin:10px auto 0 !important;line-height:1.45;font-size:13px;
+  }
+  .hero-actions{
+    width:100% !important;max-width:360px !important;
+    display:grid !important;grid-template-columns:1fr 1fr !important;
+    justify-content:stretch !important;gap:10px !important;
+    margin:18px auto 0 !important;
+  }
+  .hero-actions .btn{
+    width:100% !important;max-width:none !important;
+    min-height:46px;padding:12px 7px;border-radius:12px;
+    font-size:10px;white-space:nowrap;
+  }
+  .hero-art{min-height:300px;margin-top:24px !important;padding:0 !important}
+  .shovel-art{width:275px;max-width:94%;margin:0 auto}
+  .hero-logo-frame{width:100%;height:100%;padding:0}
+  .hero-logo-img{object-fit:contain;transform:none;mix-blend-mode:normal}
+  .orbit{width:300px;max-width:100%}
+  .art-glow{width:230px;height:230px}
+  .art-caption{bottom:-2px}
+  .hero-foot{margin-top:8px}
+  .chart-embed{grid-column:span 12}
+  .chart-embed iframe{height:380px !important}
+  .poster-media{aspect-ratio:4 / 3;height:auto}
+  .poster-card .poster-media .poster-img{width:100%;height:100%;object-fit:contain}
+}
+@media(max-width:380px){
+  .hero-title{font-size:clamp(1.95rem,8.8vw,2.2rem);gap:7px}
+  .hero-actions .btn{font-size:9px;padding-inline:5px}
+}
+
 </style>
 </head>
 <body>
@@ -593,14 +716,12 @@ footer{
  <div class="wrap">
   <div class="hero-grid">
    <div class="hero-copy reveal">
-    <div class="hero-kicker"><i></i> BNB CHAIN · FLAP ECOSYSTEM</div>
-    <h1><span class="metal">蝴蝶金铲</span><br>· $BGS</h1>
-    <p class="hero-sub">蝴蝶首富生态首枚原生赋能资产<br><strong>买卖 3% 税率 · 自动回购分红</strong></p>
+    <h1 class="hero-title"><span class="metal">蝴蝶金铲</span><span class="hero-ticker">$BGS</span></h1>
+    <p class="hero-sub">蝴蝶首富生态核心引擎 · 持仓即享自动回购分红</p>
     <div class="hero-actions">
      <a class="btn btn-primary" href="#calculator">模拟分红测算 <span>↗</span></a>
      <a class="btn btn-secondary" href="#mother">查看母体行情 <span>↗</span></a>
     </div>
-    <div class="hero-meta"><span><i class="live-dot"></i> BNB CHAIN</span><span>FLAP ECOSYSTEM</span><span class="mono">BGS / 01</span></div>
    </div>
    <div class="hero-art reveal" aria-label="蝴蝶金铲 3D Logo 展示位">
     <div class="orbit"></div><div class="art-glow"></div>
@@ -681,16 +802,9 @@ footer{
    <article class="card metric reveal"><div class="card-label"><span>24H 成交量</span></div><div class="big-value num" id="motherVolume">—</div><div class="metric-sub">USD · 24 hours</div></article>
    <article class="card metric reveal"><div class="card-label"><span>LP 流动性</span></div><div class="big-value num" id="motherLiquidity">—</div><div class="metric-sub">USD · Liquidity</div></article>
    <article class="card metric reveal"><div class="card-label"><span>24H 涨跌幅</span></div><div class="big-value num" id="motherChangeLarge">—</div><div class="metric-sub">Price change</div></article>
-   <article class="card chart-card reveal">
-    <div class="card-label"><span>母体行情概览</span><span class="tag">LIVE DATA</span></div>
-    <div class="chart-placeholder">
-     <svg viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4af37" stop-opacity=".23"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></linearGradient></defs><path d="M0 76 C35 71 38 53 67 61 S108 78 133 53 S172 59 198 39 S233 52 259 43 S298 56 323 28 S358 43 385 32 S420 45 447 18 S478 29 500 12 L500 100 L0 100Z" fill="url(#chartFill)"/><path d="M0 76 C35 71 38 53 67 61 S108 78 133 53 S172 59 198 39 S233 52 259 43 S298 56 323 28 S358 43 385 32 S420 45 447 18 S478 29 500 12" fill="none" stroke="#c7a94f" stroke-width="1.5"/></svg>
-    </div>
-    <div class="chart-note"><span>价格示意曲线 · 非历史 K 线</span><span class="mono">BGS / MOTHER</span></div>
-   </article>
    <article class="card chart-embed reveal">
-    <div class="chart-embed-head"><span class="card-label">K 线图嵌入位</span><span class="tag">OPTIONAL EMBED</span></div>
-    <iframe id="chartFrame" title="蝴蝶首富 DexScreener K 线图" src="https://dexscreener.com/bsc/0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777?embed=1&amp;theme=dark" style="width:100%;height:360px;border:0;" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+    <div class="chart-embed-head"><span class="chart-title">蝴蝶首富 · 实时 K 线</span></div>
+    <iframe id="chartFrame" title="蝴蝶首富 · 实时 K 线" src="https://dexscreener.com/bsc/0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777?embed=1&amp;theme=dark&amp;info=0&amp;trades=0" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
    </article>
   </div>
  </div>
@@ -734,15 +848,15 @@ footer{
   </div>
   <div class="poster-gallery">
    <article class="card poster-card reveal">
-    <img class="showcase-image poster-img" src="poster-1.jpg" alt="蝴蝶金铲节点权益海报一" onerror="imageFallback(this,'GENESIS NODE · BENEFITS')">
+    <div class="poster-media"><img class="showcase-image poster-img" src="poster-1.jpg" alt="蝴蝶金铲节点权益海报一" onerror="imageFallback(this,'GENESIS NODE · BENEFITS')"></div>
     <div class="poster-caption"><strong>创世节点权益</strong><span>GENESIS BENEFITS / 01</span></div>
    </article>
    <article class="card poster-card reveal">
-    <img class="showcase-image poster-img" src="poster-3.jpg" alt="蝴蝶金铲生态协同海报二" onerror="imageFallback(this,'ECOSYSTEM · SYNERGY')">
+    <div class="poster-media"><img class="showcase-image poster-img" src="poster-3.jpg" alt="蝴蝶金铲生态协同海报二" onerror="imageFallback(this,'ECOSYSTEM · SYNERGY')"></div>
     <div class="poster-caption"><strong>生态战略协同</strong><span>ECOSYSTEM SYNERGY / 02</span></div>
    </article>
    <article class="card poster-card reveal">
-    <img class="showcase-image poster-img" src="poster-2.jpg" alt="蝴蝶金铲创世招募海报三" onerror="imageFallback(this,'BUTTERFLY GOLDEN SHOVEL')">
+    <div class="poster-media"><img class="showcase-image poster-img" src="poster-2.jpg" alt="蝴蝶金铲创世招募海报三" onerror="imageFallback(this,'BUTTERFLY GOLDEN SHOVEL')"></div>
     <div class="poster-caption"><strong>创世招募计划</strong><span>GENESIS CAMPAIGN / 03</span></div>
    </article>
   </div>
@@ -812,8 +926,7 @@ footer{
   <div class="footer-inner">
    <a class="brand" href="#top" aria-label="BGS 首页">
     <span class="brand-logo-frame">
-     <img src="logo.png" alt="$BGS Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-     <span class="brand-mark" style="display:none">✦</span>
+     <img src="logo.png" alt="$BGS Logo">
     </span>
     <span class="brand-name">BUTTERFLY <span>$BGS</span></span>
    </a>
@@ -836,7 +949,7 @@ const CONFIG = {
   BGS_TOKEN_CA: "",
   CHAIN_ID: "56",
   REFRESH_INTERVAL_MS: 30000,
-  CHART_EMBED_URL: "https://dexscreener.com/bsc/0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777?embed=1&theme=dark",
+  CHART_EMBED_URL: "https://dexscreener.com/bsc/0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777?embed=1&theme=dark&info=0&trades=0",
   TG_GROUP_URL: "https://t.me/HudieJinchan",
   ADMIN_TG_URL: "https://t.me/BGS_BSC"
 };
