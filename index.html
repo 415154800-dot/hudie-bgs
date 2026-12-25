@@ -877,13 +877,232 @@ footer{
   -webkit-background-clip:text !important;
   color:transparent !important;
 }
-#chartFrame{display:block;width:100%;height:480px !important;border:0;background:#08080a}
 .chart-embed{overflow:hidden;border-radius:20px}
 @media(max-width:768px){
-  #chartFrame{height:380px !important}
+  }
+
+
+/* Genesis airdrop reservation — editable live count from CONFIG */
+.airdrop-section{padding-top:34px;padding-bottom:58px}
+.airdrop-panel{
+  padding:clamp(20px,3vw,34px);
+  background:linear-gradient(145deg,rgba(22,20,16,.86),rgba(12,12,15,.82));
+  border:1px solid rgba(212,175,55,.22);
+  box-shadow:0 18px 60px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.airdrop-topline{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.075)}
+.airdrop-live{display:flex;align-items:center;gap:10px;color:#e8d9ad;font-size:12px;font-weight:600;letter-spacing:.025em}
+.airdrop-live-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#d4af37;box-shadow:0 0 0 0 rgba(212,175,55,.5);animation:airdropPulse 2s ease-out infinite}
+@keyframes airdropPulse{0%{box-shadow:0 0 0 0 rgba(212,175,55,.48)}70%{box-shadow:0 0 0 8px rgba(212,175,55,0)}100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}}
+.airdrop-limit{font-size:11px;color:#96939a;text-align:right}
+.airdrop-limit span{color:#a88c4a;padding:0 3px}
+.airdrop-main{display:grid;grid-template-columns:1fr minmax(250px,.8fr);align-items:center;gap:clamp(24px,5vw,64px);padding:28px 0 24px}
+.airdrop-copy .eyebrow{margin-bottom:10px}
+.airdrop-copy h2{font-size:clamp(22px,3vw,32px);line-height:1.18;letter-spacing:-.035em;margin:0}
+.airdrop-rule{max-width:620px;margin:13px 0 0;color:rgba(255,255,255,.68);font-size:13px;line-height:1.8}
+.airdrop-counter{padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid rgba(212,175,55,.13)}
+.airdrop-counter-label{font-size:11px;color:#aaa6a0;letter-spacing:.04em}
+.airdrop-countline{display:flex;align-items:baseline;gap:10px;margin:5px 0 14px}
+.airdrop-countline strong{font:600 clamp(54px,7vw,76px)/1 var(--mono);font-variant-numeric:tabular-nums;color:#f2dfaa;background:linear-gradient(135deg,#fff8df 0%,#e5c66e 48%,#b58a2e 100%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(212,175,55,.2))}
+.airdrop-countline>span{font-size:13px;color:#929096}
+.airdrop-countline b{font-weight:500;color:#c6b47e}
+.airdrop-progress{height:7px;width:100%;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.airdrop-progress>span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#80652b 0%,#d4af37 52%,#f3e5ab 100%);box-shadow:0 0 14px rgba(212,175,55,.25);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.airdrop-progress-meta{display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:#85828a}
+.airdrop-progress-meta strong{font:500 11px var(--mono);color:#d9c17e;font-variant-numeric:tabular-nums}
+.airdrop-actions{display:flex;flex-wrap:wrap;gap:11px}
+.airdrop-actions .btn{min-width:210px;display:inline-flex;justify-content:center;align-items:center;gap:9px}
+.airdrop-actions .btn-primary{background:linear-gradient(135deg,#F5DFA0 0%,#C89B3C 100%);border:1px solid rgba(255,245,214,.48);box-shadow:0 4px 20px rgba(200,155,60,.22),inset 0 1px 0 rgba(255,255,255,.45);color:#17130a}
+.airdrop-group-link{border:1px solid rgba(212,175,55,.34)!important;background:rgba(212,175,55,.045)!important;color:#e4d5aa!important}
+.airdrop-safety{margin:16px 0 0;color:#88858c;font-size:10px;line-height:1.65}
+.hero-stats{background:rgba(255,255,255,.03)!important;border:1px solid rgba(255,255,255,.06)!important;border-radius:14px!important;border-top:1px solid rgba(255,255,255,.06)!important;border-bottom:1px solid rgba(255,255,255,.06)!important}
+.hero-stat+.hero-stat:before{background:linear-gradient(180deg,transparent,rgba(255,255,255,.08),transparent)!important}
+.hero-title .metal{background:linear-gradient(135deg,#FFFFFF 0%,#F3E5B5 55%,#C9A23F 100%)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
+.hero-actions .btn-primary{box-shadow:0 4px 20px rgba(200,155,60,.25),inset 0 1px 0 rgba(255,255,255,.48)!important}
+.holding-threshold{display:inline-flex!important;align-items:baseline!important;gap:12px!important}
+.holding-token{margin-left:0!important}
+.flywheel-arrow span{background:transparent!important;padding:0!important}
+@media(max-width:768px){
+ .airdrop-section{padding-top:26px;padding-bottom:38px}
+ .airdrop-topline{align-items:flex-start;flex-direction:column;gap:8px}
+ .airdrop-limit{text-align:left}
+ .airdrop-main{grid-template-columns:1fr;gap:20px;padding:23px 0 20px}
+ .airdrop-counter{padding:16px}
+ .airdrop-countline strong{font-size:60px}
+ .airdrop-actions{display:grid;grid-template-columns:1fr;gap:9px}
+ .airdrop-actions .btn{width:100%;min-width:0}
+}
+
+
+/* Multi-route real-time chart controls */
+.chart-embed{grid-column:span 12!important;min-width:0}
+.chart-embed-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 20px 12px!important}
+.chart-title{flex:0 0 auto}
+@media(max-width:768px){.chart-embed-head{align-items:flex-start;flex-direction:column;gap:11px}.chart-route-btn,}
+@media(max-width:390px){.chart-route-btn,}
+
+
+/* Native BSC candlestick chart powered by lightweight-charts */
+.chart-embed{grid-column:span 12!important;min-width:0;overflow:hidden}
+.chart-embed-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 20px 12px!important}
+.chart-native-controls{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.chart-period-btn{
+ appearance:none;cursor:pointer;border:1px solid rgba(212,175,55,.16);
+ background:rgba(255,255,255,.025);color:rgba(255,255,255,.58);
+ border-radius:7px;padding:7px 11px;font:500 10px/1.2 "DM Mono",monospace;
+ transition:all .18s ease
+}
+.chart-period-btn:hover{color:#f0dfb2;border-color:rgba(212,175,55,.4)}
+.chart-period-btn.active{color:#f5e6c4;background:rgba(212,175,55,.11);border-color:rgba(212,175,55,.48);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.chart-ave-link{
+ display:inline-flex;align-items:center;padding:7px 10px;border-radius:7px;
+ border:1px solid rgba(212,175,55,.22);background:rgba(212,175,55,.045);
+ color:#d9c58f;font-size:10px;text-decoration:none;white-space:nowrap
+}
+.chart-ave-link:hover{background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.42)}
+.chart-native-stage{position:relative;width:100%;height:480px;background:#0B0B0D;overflow:hidden}
+.chart-native-canvas{position:absolute;inset:0;width:100%;height:100%}
+.chart-native-status{
+ position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);
+ text-align:center;color:rgba(235,225,199,.55);font-size:11px;line-height:1.7;
+ pointer-events:none
+}
+.chart-native-fallback{
+ position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ background:rgba(11,11,13,.92);padding:20px
+}
+.chart-native-fallback[hidden]{display:none}
+.chart-native-fallback a{
+ display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;
+ border-radius:10px;color:#17130a;text-decoration:none;font-size:12px;font-weight:700;
+ background:linear-gradient(135deg,#F5DFA0 0%,#C89B3C 100%);
+ border:1px solid rgba(255,245,214,.48);box-shadow:0 4px 22px rgba(200,155,60,.2)
+}
+@media(max-width:768px){
+ .chart-embed-head{align-items:flex-start;flex-direction:column;gap:11px}
+ .chart-native-controls{width:100%;justify-content:flex-start}
+ .chart-native-stage{height:380px}
+}
+@media(max-width:390px){.chart-native-controls{gap:5px}.chart-period-btn{padding:7px 9px}}
+
+
+/* Minimal flywheel chevrons: no connecting line, box or tail */
+.flywheel-arrow{
+ display:grid!important;place-items:center!important;
+ width:100%;height:34px;margin:2px auto!important;
+ color:#D4AF37!important;font-size:28px!important;line-height:1!important;
+ text-shadow:0 0 12px rgba(212,175,55,.22)!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ position:relative!important;
+}
+.flywheel-arrow::before,.flywheel-arrow::after{content:none!important;display:none!important}
+.flywheel-arrow span{
+ display:block!important;position:static!important;
+ padding:0!important;margin:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ color:#D4AF37!important;font-size:28px!important;line-height:1!important;
+ animation:none!important;transform:none!important;
+}
+
+
+/* High-end airdrop registration gauge */
+.airdrop-progress{
+ height:12px!important;width:100%;box-sizing:border-box;
+ padding:2px!important;position:relative!important;overflow:visible!important;
+ border:1px solid rgba(255,255,255,.1)!important;
+ border-radius:999px!important;background:rgba(255,255,255,.06)!important;
+ box-shadow:inset 0 1px 3px rgba(0,0,0,.48),0 3px 12px rgba(0,0,0,.14)!important;
+}
+.airdrop-progress>span{
+ display:block;height:100%;min-width:0;
+ border-radius:999px!important;
+ background:linear-gradient(90deg,#8A6A23 0%,#D4AF37 55%,#FFF2C2 100%)!important;
+ box-shadow:0 0 14px rgba(212,175,55,.5)!important;
+ position:relative!important;transition:width .8s cubic-bezier(.2,.7,.2,1);
+}
+.airdrop-progress>span::after{
+ content:"";position:absolute;right:-3px;top:50%;transform:translateY(-50%);
+ width:10px;height:10px;border-radius:50%;background:#FFF8DC;
+ box-shadow:0 0 12px #F5DFA0,0 0 4px #FFFFFF;
+}
+
+
+.chart-native-fallback{
+ position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
+ padding:22px;background:radial-gradient(ellipse at 50% 42%,rgba(72,54,20,.22),rgba(11,11,13,.97) 68%);
+}
+.chart-native-fallback[hidden]{display:none!important}
+.chart-fallback-card{
+ width:min(420px,100%);padding:28px 24px;text-align:center;
+ border:1px solid rgba(212,175,55,.22);border-radius:18px;
+ background:linear-gradient(145deg,rgba(24,22,17,.96),rgba(13,13,16,.98));
+ box-shadow:0 18px 55px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.045);
+ display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.chart-fallback-mark{font:10px "DM Mono",monospace;letter-spacing:.18em;color:rgba(212,175,55,.72)}
+.chart-fallback-card strong{font-size:17px;font-weight:600;color:#f1e5c5}
+.chart-fallback-copy{max-width:310px;font-size:11px;line-height:1.7;color:rgba(255,255,255,.48)}
+.chart-native-fallback a{
+ display:inline-flex;align-items:center;justify-content:center;margin-top:4px;
+ padding:12px 20px;border-radius:10px;color:#17130a;text-decoration:none;
+ font-size:12px;font-weight:700;
+ background:linear-gradient(135deg,#F5DFA0 0%,#C89B3C 100%);
+ border:1px solid rgba(255,245,214,.48);
+ box-shadow:0 4px 22px rgba(200,155,60,.24),inset 0 1px 0 rgba(255,255,255,.42)
+}
+
+
+/* BGS first-batch airdrop — full dashboard redesign */
+.airdrop-section{padding:44px 0 64px!important}
+.airdrop-panel{
+ position:relative;overflow:hidden;padding:clamp(28px,4.4vw,58px)!important;
+ background:radial-gradient(circle at 82% 40%,rgba(212,175,55,.14) 0%,rgba(16,15,14,.92) 55%,#0B0B0D 100%)!important;
+ border:1px solid rgba(212,175,55,.28)!important;border-radius:24px!important;
+ box-shadow:0 24px 80px rgba(0,0,0,.65)!important;
+}
+.airdrop-panel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;background:linear-gradient(115deg,transparent,rgba(255,255,255,.025),transparent)}
+.airdrop-main{position:relative;z-index:1;display:grid!important;grid-template-columns:minmax(0,52fr) minmax(0,48fr)!important;align-items:center;gap:clamp(34px,6vw,84px)!important;padding:0!important}
+.airdrop-copy{min-width:0;max-width:620px}
+.airdrop-copy .airdrop-live{display:inline-flex;align-items:center;gap:10px;margin:0 0 28px;color:#e8d9ad;font-size:12px;font-weight:650;letter-spacing:.045em}
+.airdrop-live-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#e2bf62;box-shadow:0 0 0 0 rgba(226,191,98,.5);animation:airdropPulse 2s ease-out infinite}
+.airdrop-copy .eyebrow{margin:0 0 13px;color:rgba(212,175,55,.68);font-size:9px;letter-spacing:.2em}
+.airdrop-copy h2{max-width:560px;margin:0!important;color:#f5f2e9;font-size:clamp(30px,4.1vw,48px)!important;line-height:1.12!important;letter-spacing:-.045em!important;font-weight:650}
+.airdrop-rule{max-width:540px;margin:20px 0 30px!important;color:rgba(255,255,255,.64)!important;font-size:13px!important;line-height:1.9!important}
+.airdrop-actions{display:flex!important;align-items:center;gap:0!important}
+.airdrop-actions .btn-primary{min-width:0!important;min-height:54px;padding:16px 34px!important;display:inline-flex;align-items:center;justify-content:center;gap:11px;border-radius:11px!important;color:#17130a!important;font-size:16px!important;font-weight:700!important;background:linear-gradient(135deg,#FFF1C6 0%,#E3C16C 42%,#B98A2F 100%)!important;border:1px solid rgba(255,244,210,.58)!important;box-shadow:0 8px 28px rgba(194,151,55,.23),inset 0 1px 0 rgba(255,255,255,.68)!important;transition:transform .22s ease,box-shadow .22s ease}
+.airdrop-actions .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(194,151,55,.3),inset 0 1px 0 rgba(255,255,255,.72)!important}
+.airdrop-actions .telegram-icon{width:18px;height:18px;flex:0 0 18px}
+.airdrop-counter{position:relative!important;min-width:0;padding:8px 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.airdrop-urgency{display:inline-flex;align-items:center;gap:9px;margin:0 0 28px;padding:9px 13px;border:1px solid rgba(212,175,55,.24);border-radius:999px;background:rgba(212,175,55,.075);color:rgba(255,245,218,.78);font-size:11px;letter-spacing:.025em}
+.airdrop-urgency-dot{width:6px;height:6px;border-radius:50%;background:#f0d58c;box-shadow:0 0 10px rgba(245,223,160,.75);animation:airdropUrgencyPulse 1.8s ease-in-out infinite}
+@keyframes airdropUrgencyPulse{0%,100%{opacity:.65;box-shadow:0 0 5px rgba(245,223,160,.35)}50%{opacity:1;box-shadow:0 0 13px rgba(245,223,160,.9)}}
+.airdrop-urgency i{font-style:normal;color:rgba(212,175,55,.5)}
+.airdrop-urgency strong{font-weight:650;color:#f0d58c}
+.airdrop-counter-label{margin-bottom:8px;color:rgba(255,255,255,.48)!important;font-size:11px!important;letter-spacing:.1em}
+.airdrop-countline{display:flex!important;align-items:baseline!important;gap:13px!important;margin:0 0 24px!important;white-space:nowrap}
+.airdrop-countline strong{font-family:var(--mono)!important;font-size:clamp(4rem,7.2vw,5.5rem)!important;line-height:.98!important;font-weight:800!important;letter-spacing:-.065em;font-variant-numeric:tabular-nums;background:linear-gradient(135deg,#FFFFFF 0%,#F5E6B8 45%,#C9A23F 100%)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;filter:drop-shadow(0 4px 22px rgba(212,175,55,.2))}
+.airdrop-countline>span{font-size:16px!important;color:rgba(255,255,255,.48)!important}
+.airdrop-countline b{font-size:16px!important;font-weight:550!important;color:rgba(235,218,174,.78)!important}
+.airdrop-progress{position:relative!important;width:100%;height:18px!important;padding:3px!important;box-sizing:border-box;overflow:hidden!important;border-radius:8px!important;background:repeating-linear-gradient(135deg,rgba(255,255,255,.055) 0 3px,rgba(255,255,255,.025) 3px 6px)!important;border:1px solid rgba(212,175,55,.22)!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.55),0 4px 16px rgba(0,0,0,.16)!important}
+.airdrop-progress>span{position:relative;display:block;height:100%;width:0;overflow:hidden;border-radius:4px!important;background:linear-gradient(90deg,#8A6A23 0%,#C49A3A 35%,#F1D98D 72%,#FFF4D0 100%)!important;box-shadow:0 0 18px rgba(212,175,55,.36),inset 0 1px 0 rgba(255,255,255,.48)!important;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.airdrop-progress>span::after{content:"";position:absolute;top:-3px;bottom:-3px;left:-38%;width:32%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.58),transparent);filter:blur(2px);animation:airdropShimmer 2.8s ease-in-out infinite}
+@keyframes airdropShimmer{0%{left:-38%}100%{left:125%}}
+.airdrop-progress-meta{display:flex!important;justify-content:space-between!important;align-items:center;margin-top:13px!important;color:rgba(255,255,255,.46)!important;font-size:11px!important}
+.airdrop-progress-meta strong{color:#E8CE83!important;font:700 13px var(--mono)!important;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(212,175,55,.22)}
+.airdrop-safety{position:relative;z-index:1;margin:34px 0 0!important;padding-top:17px;border-top:1px solid rgba(255,255,255,.075);color:rgba(255,255,255,.36)!important;font-size:10px!important;line-height:1.7!important}
+@media(max-width:768px){
+ .airdrop-section{padding:28px 0 42px!important}.airdrop-panel{padding:26px 22px!important;border-radius:19px!important}
+ .airdrop-main{grid-template-columns:1fr!important;gap:36px!important}.airdrop-copy .airdrop-live{margin-bottom:22px}
+ .airdrop-copy h2{font-size:clamp(29px,8vw,38px)!important}.airdrop-rule{margin:16px 0 23px!important;font-size:12px!important}
+ .airdrop-actions .btn-primary{width:100%;min-height:54px;padding:15px 18px!important;font-size:14px!important}
+ .airdrop-counter{padding:0!important}.airdrop-urgency{margin-bottom:21px}
+ .airdrop-countline{gap:10px!important;margin-bottom:19px!important}.airdrop-countline strong{font-size:4rem!important}
+ .airdrop-countline>span,.airdrop-countline b{font-size:14px!important}.airdrop-progress{height:18px!important}
+ .airdrop-safety{margin-top:27px!important}
 }
 
 </style>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
 <header class="nav">
@@ -896,7 +1115,7 @@ footer{
    <span class="brand-name">BUTTERFLY <span>$BGS</span></span>
   </a>
   <nav class="nav-links" id="navLinks">
-   <a href="#ecosystem">生态总览</a><a href="#mother">蝴蝶首富实时数据</a><a href="#mechanism">金铲机制与测算</a><a href="#genesis">创世节点</a>
+   <a href="#ecosystem">生态总览</a><a href="#airdrop">首批空投预约</a><a href="#mother">蝴蝶首富实时数据</a><a href="#mechanism">金铲机制与测算</a><a href="#genesis">创世节点</a>
   </nav>
   <div class="nav-right">
    <span class="status">即将上线</span>
@@ -952,7 +1171,7 @@ footer{
     <p>每笔买卖自动提取 <strong>3%</strong>，进入生态合约池，作为飞轮启动资金。</p>
     <div class="flywheel-foot"><span class="flywheel-dot"></span> BUY / SELL · 3%</div>
    </article>
-   <div class="flywheel-arrow" aria-hidden="true"><span>→</span></div>
+   <div class="flywheel-arrow" aria-hidden="true"><span>›</span></div>
    <article class="card flywheel-card reveal">
     <div class="flywheel-top"><span class="flywheel-index">02</span><span class="flywheel-kicker">DUAL-CORE ENGINE</span></div>
     <div class="flywheel-icon dual-icon" aria-hidden="true">
@@ -969,7 +1188,7 @@ footer{
     <div class="split-meter" aria-label="90% 回购分红，10% 黑洞销毁"><span></span><i></i></div>
     <div class="split-labels"><span>90% 回购分红</span><span>10% 永久销毁</span></div>
    </article>
-   <div class="flywheel-arrow" aria-hidden="true"><span>→</span></div>
+   <div class="flywheel-arrow" aria-hidden="true"><span>›</span></div>
    <article class="card flywheel-card reveal">
     <div class="flywheel-top"><span class="flywheel-index">03</span><span class="flywheel-kicker">HOLDER ACTIVATION</span></div>
     <div class="flywheel-icon holder-icon" aria-hidden="true"><span>1M</span></div>
@@ -981,6 +1200,38 @@ footer{
   <p class="flywheel-tagline">母体稳盘 + 子体赋能 · 同源共生飞轮</p>
  </div>
 </section>
+
+<section class="section airdrop-section" id="airdrop" aria-labelledby="airdrop-title">
+ <div class="wrap">
+  <div class="airdrop-panel card reveal">
+   <div class="airdrop-main">
+    <div class="airdrop-copy">
+     <div class="airdrop-live"><span class="airdrop-live-dot"></span>首批空投 · 预约登记中</div>
+     <div class="eyebrow">BGS GENESIS AIRDROP</div>
+     <h2 id="airdrop-title">锁定你的首批空投资格<span class="gold">.</span></h2>
+     <p class="airdrop-rule">钱包持有 100,000 枚「蝴蝶首富」母体代币，私信管理员或进群提交公开 BSC 地址登记，即可锁定 $BGS 首批空投资格。</p>
+     <div class="airdrop-actions">
+      <a class="btn btn-primary" id="airdropAdminLink" href="https://t.me/BGS_BSC" target="_blank" rel="noopener noreferrer">
+       <svg class="telegram-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+       立即登记提交空投地址
+      </a>
+     </div>
+    </div>
+    <div class="airdrop-counter" aria-live="polite">
+     <div class="airdrop-urgency"><span class="airdrop-urgency-dot"></span><span>即将满额</span><i>·</i><strong id="airdropRemaining">仅剩 22 席</strong></div>
+     <div class="airdrop-counter-label">当前已登记空投人数</div>
+     <div class="airdrop-countline"><strong id="airdropRegistered">478</strong><span>/ <b id="airdropTotal">500</b> 席</span></div>
+     <div class="airdrop-progress" role="progressbar" aria-label="首批空投登记进度" aria-valuemin="0" aria-valuemax="500" aria-valuenow="478">
+      <span id="airdropProgress"></span>
+     </div>
+     <div class="airdrop-progress-meta"><span>当前登记进度</span><strong id="airdropPercent">95.6%</strong></div>
+    </div>
+   </div>
+   <p class="airdrop-safety">全程无需连接钱包或授权签名，仅需提交公开 BSC 地址登记，谨防假客服私信索要助记词。</p>
+  </div>
+ </div>
+</section>
+
 
 <section class="section" id="ecosystem">
  <div class="wrap">
@@ -1000,9 +1251,29 @@ footer{
    <article class="card metric reveal"><div class="card-label"><span>24H 成交量</span></div><div class="big-value num" id="motherVolume">—</div><div class="metric-sub">USD · 24 hours</div></article>
    <article class="card metric reveal"><div class="card-label"><span>LP 流动性</span></div><div class="big-value num" id="motherLiquidity">—</div><div class="metric-sub">USD · Liquidity</div></article>
    <article class="card metric reveal"><div class="card-label"><span>24H 涨跌幅</span></div><div class="big-value num" id="motherChangeLarge">—</div><div class="metric-sub">Price change</div></article>
-   <article class="card chart-embed reveal">
-    <div class="chart-embed-head"><span class="chart-title">蝴蝶首富 · 实时 K 线</span></div>
-    <iframe id="chartFrame" title="蝴蝶首富 · 实时 K 线" src="https://dexscreener.com/bsc/0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777?embed=1&amp;theme=dark&amp;info=0&amp;trades=0" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+   <article class="card chart-embed reveal" id="motherChartCard">
+    <div class="chart-embed-head">
+     <span class="chart-title">蝴蝶首富 · 实时 K 线</span>
+     <div class="chart-native-controls" role="group" aria-label="K 线周期">
+      <button type="button" class="chart-period-btn" data-period="15m" aria-pressed="false">15m</button>
+      <button type="button" class="chart-period-btn active" data-period="1h" aria-pressed="true">1h</button>
+      <button type="button" class="chart-period-btn" data-period="4h" aria-pressed="false">4h</button>
+      <button type="button" class="chart-period-btn" data-period="1d" aria-pressed="false">1d</button>
+      <a class="chart-ave-link" href="https://ave.ai/token/0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777-bsc" target="_blank" rel="noopener noreferrer">去 Ave 全屏看线 ↗</a>
+     </div>
+    </div>
+    <div class="chart-native-stage">
+     <div id="motherChart" class="chart-native-canvas" role="img" aria-label="蝴蝶首富实时 K 线图"></div>
+     <div id="motherChartStatus" class="chart-native-status">正在加载实时 K 线...</div>
+     <div id="motherChartFallback" class="chart-native-fallback" hidden>
+      <div class="chart-fallback-card">
+       <span class="chart-fallback-mark">BGS / MARKET DATA</span>
+       <strong>实时 K 线暂时无法加载</strong>
+       <span class="chart-fallback-copy">当前网络可能无法连接行情数据源，请使用备用行情入口。</span>
+       <a href="https://ave.ai/token/0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777-bsc" target="_blank" rel="noopener noreferrer">前往 Ave 查看实时 K 线 ↗</a>
+      </div>
+     </div>
+    </div>
    </article>
   </div>
  </div>
@@ -1147,7 +1418,10 @@ const CONFIG = {
   BGS_TOKEN_CA: "",
   CHAIN_ID: "56",
   REFRESH_INTERVAL_MS: 30000,
-  CHART_EMBED_URL: "https://dexscreener.com/bsc/0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777?embed=1&theme=dark&info=0&trades=0",
+  AIRDROP_REGISTERED: 478,
+  AIRDROP_TOTAL: 500,
+  GECKO_POOLS_URL: "https://api.geckoterminal.com/api/v2/networks/bsc/tokens/0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777/pools?page=1",
+  AVE_CHART_URL: "https://ave.ai/token/0x02c64b9aeeb4fb6eac37a9c72c9c82089d507777-bsc",
   TG_GROUP_URL: "https://t.me/HudieJinchan",
   ADMIN_TG_URL: "https://t.me/BGS_BSC"
 };
@@ -1258,15 +1532,198 @@ async function fetchMotherData() {
     setText("motherPair","请检查合约地址、网络及 API 可用性");
   }
 }
+
+function renderAirdropProgress() {
+  const total = Math.max(0, Number(CONFIG.AIRDROP_TOTAL) || 0);
+  const registered = Math.max(0, Number(CONFIG.AIRDROP_REGISTERED) || 0);
+  const safeRegistered = total > 0 ? Math.min(registered, total) : registered;
+  const percent = total > 0 ? Math.min(100, (safeRegistered / total) * 100) : 0;
+  $("airdropRegistered").textContent = formatNumber(safeRegistered, 0);
+  $("airdropTotal").textContent = formatNumber(total, 0);
+  $("airdropPercent").textContent = percent.toFixed(1) + "%";
+  $("airdropProgress").style.width = percent + "%";
+  const remainingEl = $("airdropRemaining");
+  if (remainingEl) remainingEl.textContent = "仅剩 " + formatNumber(Math.max(0, total - safeRegistered), 0) + " 席";
+  const progress = document.querySelector(".airdrop-progress");
+  progress.setAttribute("aria-valuemax", String(total));
+  progress.setAttribute("aria-valuenow", String(safeRegistered));
+  $("airdropAdminLink").href = CONFIG.ADMIN_TG_URL;
+}
+
+
+const CHART_PERIODS = {
+  "15m": { timeframe: "minute", aggregate: 15 },
+  "1h":  { timeframe: "hour", aggregate: 1 },
+  "4h":  { timeframe: "hour", aggregate: 4 },
+  "1d":  { timeframe: "day", aggregate: 1 }
+};
+let motherChartInstance = null;
+let motherCandleSeries = null;
+let motherPoolAddress = null;
+let chartRequestController = null;
+let chartResizeObserver = null;
+let activeChartPeriod = "1h";
+let chartBootTimer = null;
+let chartHasRendered = false;
+
+function chartSetStatus(message, show=true) {
+  const el = $("motherChartStatus");
+  if (!el) return;
+  el.textContent = message || "";
+  el.style.display = show ? "block" : "none";
+}
+function chartShowFallback(error) {
+  if (chartBootTimer) { clearTimeout(chartBootTimer); chartBootTimer = null; }
+  chartSetStatus("", false);
+  const fallback = $("motherChartFallback");
+  if (fallback) fallback.hidden = false;
+  if (error) console.error("[BGS K-line] fallback activated:", error);
+}
+function createMotherChart() {
+  const host = $("motherChart");
+  if (!host || !window.LightweightCharts) throw new Error("K 线绘图库加载失败");
+  motherChartInstance = LightweightCharts.createChart(host, {
+    width: host.clientWidth || 800,
+    height: host.clientHeight || 480,
+    layout: {
+      background: { type: LightweightCharts.ColorType.Solid, color: "#0B0B0D" },
+      textColor: "rgba(235,231,220,.66)",
+      fontFamily: '"DM Mono", monospace'
+    },
+    grid: {
+      vertLines: { color: "rgba(255,255,255,.04)" },
+      horzLines: { color: "rgba(255,255,255,.04)" }
+    },
+    crosshair: {
+      mode: LightweightCharts.CrosshairMode.Normal,
+      vertLine: { color: "rgba(212,175,55,.35)", width: 1, style: LightweightCharts.LineStyle.Dashed, labelBackgroundColor: "#80652b" },
+      horzLine: { color: "rgba(212,175,55,.28)", width: 1, style: LightweightCharts.LineStyle.Dashed, labelBackgroundColor: "#80652b" }
+    },
+    rightPriceScale: { borderColor: "rgba(212,175,55,.12)", scaleMargins: { top: .12, bottom: .12 } },
+    timeScale: { borderColor: "rgba(212,175,55,.12)", timeVisible: true, secondsVisible: false, rightOffset: 5, barSpacing: 8 },
+    localization: { locale: "zh-CN" },
+    handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+    handleScale: { axisPressedMouseMove: true, mouseWheel: true, pinch: true }
+  });
+  motherCandleSeries = motherChartInstance.addCandlestickSeries({
+    upColor: "#D4AF37",
+    downColor: "#EF5350",
+    borderUpColor: "#D4AF37",
+    borderDownColor: "#EF5350",
+    wickUpColor: "#D4AF37",
+    wickDownColor: "#EF5350",
+    priceLineVisible: true,
+    lastValueVisible: true
+  });
+  if ("ResizeObserver" in window) {
+    chartResizeObserver = new ResizeObserver(entries => {
+      const rect = entries[0] && entries[0].contentRect;
+      if (rect && motherChartInstance) motherChartInstance.applyOptions({ width: Math.max(300, Math.floor(rect.width)), height: Math.max(280, Math.floor(rect.height)) });
+    });
+    chartResizeObserver.observe(host);
+  } else {
+    window.addEventListener("resize", () => {
+      if (motherChartInstance) motherChartInstance.applyOptions({ width: host.clientWidth, height: host.clientHeight });
+    });
+  }
+}
+async function chartFetchJson(url, signal) {
+  const response = await fetch(url, {
+    method: "GET",
+    headers: { "Accept": "application/json" },
+    signal
+  });
+  if (!response.ok) throw new Error("行情接口返回 HTTP " + response.status);
+  return response.json();
+}
+async function discoverMotherPool(signal) {
+  const payload = await chartFetchJson(CONFIG.GECKO_POOLS_URL, signal);
+  const pools = Array.isArray(payload && payload.data) ? payload.data : [];
+  if (!pools.length) throw new Error("暂未找到母体交易池");
+  const ranked = pools.map(pool => ({
+    address: pool && pool.attributes && pool.attributes.address,
+    liquidity: Number(pool && pool.attributes && pool.attributes.reserve_in_usd) || 0
+  })).filter(pool => pool.address);
+  ranked.sort((a, b) => b.liquidity - a.liquidity);
+  if (!ranked.length) throw new Error("交易池地址不可用");
+  return ranked[0].address;
+}
+async function loadMotherCandles(period=activeChartPeriod) {
+  if (!motherPoolAddress || !motherCandleSeries) return;
+  if (chartRequestController) chartRequestController.abort();
+  chartRequestController = new AbortController();
+  const signal = chartRequestController.signal;
+  const timeout = setTimeout(() => chartRequestController && chartRequestController.abort(), 6000);
+  const cfg = CHART_PERIODS[period];
+  try {
+    chartSetStatus("正在加载 " + period + " K 线…", true);
+    $("motherChartFallback").hidden = true;
+    const url = "https://api.geckoterminal.com/api/v2/networks/bsc/pools/" +
+      encodeURIComponent(motherPoolAddress) + "/ohlcv/" + cfg.timeframe +
+      "?aggregate=" + cfg.aggregate + "&limit=100&currency=usd&token=base";
+    const payload = await chartFetchJson(url, signal);
+    const rows = payload && payload.data && payload.data.attributes && payload.data.attributes.ohlcv_list;
+    if (!Array.isArray(rows) || !rows.length) throw new Error("接口暂未返回 K 线数据");
+    const candles = rows.map(row => ({
+      time: Number(row[0]),
+      open: Number(row[1]),
+      high: Number(row[2]),
+      low: Number(row[3]),
+      close: Number(row[4])
+    })).filter(c => Number.isFinite(c.time) && [c.open,c.high,c.low,c.close].every(Number.isFinite))
+      .sort((a,b) => a.time - b.time);
+    if (!candles.length) throw new Error("K 线数据格式无效");
+    motherCandleSeries.setData(candles);
+    motherChartInstance.timeScale().fitContent();
+    chartHasRendered = true;
+    if (chartBootTimer) { clearTimeout(chartBootTimer); chartBootTimer = null; }
+    $("motherChartFallback").hidden = true;
+    activeChartPeriod = period;
+    document.querySelectorAll(".chart-period-btn").forEach(button => {
+      const active = button.dataset.period === period;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    chartSetStatus("", false);
+  } catch (error) {
+    console.error("[BGS K-line] GeckoTerminal OHLCV request failed:", error);
+    chartShowFallback(error);
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+async function setupLightweightChart() {
+  chartBootTimer = setTimeout(() => {
+    if (!chartHasRendered) {
+      console.error("[BGS K-line] 6-second initialization timeout");
+      chartShowFallback(new Error("K 线初始化超过 6 秒"));
+    }
+  }, 6000);
+  try {
+    chartSetStatus("正在加载实时 K 线...", true);
+    createMotherChart();
+    chartSetStatus("正在寻找 BSC 流动性最高的交易池…", true);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6000);
+    try {
+      motherPoolAddress = await discoverMotherPool(controller.signal);
+    } finally {
+      clearTimeout(timeout);
+    }
+    document.querySelectorAll(".chart-period-btn").forEach(button => {
+      button.addEventListener("click", () => loadMotherCandles(button.dataset.period));
+    });
+    await loadMotherCandles("1h");
+  } catch (error) {
+    console.error("[BGS K-line] chart initialization failed:", error);
+    chartShowFallback(error);
+  }
+}
+
 function setupLinks() {
   $("adminLink").href=CONFIG.ADMIN_TG_URL;
   $("telegramLink").href=CONFIG.TG_GROUP_URL;
-  if(CONFIG.CHART_EMBED_URL) {
-    try {
-      const u=new URL(CONFIG.CHART_EMBED_URL);
-      if(u.protocol==="https:") $("chartFrame").src=u.href;
-    } catch(e) { console.warn("Invalid chart embed URL"); }
-  }
+  setupLightweightChart();
   const copy=$("copyCA");
   copy.addEventListener("click",async()=>{
     const address=CONFIG.BGS_TOKEN_CA||"";
@@ -1290,7 +1747,7 @@ function setupReveal() {
   },{threshold:.08});
   items.forEach(item=>observer.observe(item));
 }
-setupLinks(); setupMenu(); setupReveal(); calculate();
+setupLinks(); setupMenu(); setupReveal(); calculate(); renderAirdropProgress();
 fetchMotherData(); // 页面初始化后立即请求 DexScreener 母体行情
 setInterval(fetchMotherData,CONFIG.REFRESH_INTERVAL_MS);
 </script>
